@@ -22,14 +22,14 @@ const chrome = (route: Route, body: string): string => `
     </div>
   </header>
   <main id="main">${body}</main>
-  <footer><div class="wrap">Proposed stile designs for a 91-year-old walker to cross the fence beside the oak. Measurements in millimetres.</div></footer>`;
+  <footer><div class="wrap">Proposed stile designs for Juliet, to get over the fence beside the oak. Measurements in millimetres.</div></footer>`;
 
 const homeView = (): string => `
   <div class="wrap">
     <section class="hero">
       <div class="kicker">Proposed designs</div>
-      <h1>A stile by the oak</h1>
-      <p class="lede">Three ways to get a 91-year-old friend safely over the barbed-wire fence beside the oak. The top wire is 980 from the ground and the bottom wire 580. Pick a design to see it large, with notes.</p>
+      <h1>A stile for Juliet</h1>
+      <p class="lede">Three ways to get Juliet safely over the barbed-wire fence beside the oak. The top wire is 980 from the ground and the bottom wire 580. Pick a design to see it large, with notes.</p>
     </section>
     <div class="cards">
       ${designs.map((d, i) => `

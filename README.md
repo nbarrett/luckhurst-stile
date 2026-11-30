@@ -1,6 +1,6 @@
 # luckhurst-stile
 
-Proposed designs for a stile over the barbed-wire fence beside the oak, built so a 91-year-old walker can cross it safely from either side.
+Proposed designs for a stile over the barbed-wire fence beside the oak, built so Juliet can cross it safely from either side.
 
 The site has one page per design (a 2D measured drawing and two interactive 3D models) and a page of site photos. Each page has its own URL, with a side nav to move between them.
 
