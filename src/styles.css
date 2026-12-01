@@ -168,12 +168,11 @@ body.fullview-open { overflow: hidden; }
 .fullview-body img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
 .fullview-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 
-.costs { max-width: 900px; display: grid; gap: 32px; }
+.costs { display: grid; gap: 32px; }
 .costs section > h2 { font-size: 1.4rem; }
 .costs section > p { max-width: 70ch; color: var(--muted); }
-.costs .hero { padding-top: 8px; }
-.costs .note { background: #fdf5e4; border-left: 3px solid #b7791f; padding: 12px 14px; border-radius: 4px; font-size: .95rem; }
-.costs .note strong { color: #8a5a00; }
+.costs .note { max-width: 70ch; background: #f4faf6; border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; font-size: .95rem; color: var(--muted); }
+.costs .note strong { color: var(--green-dark); }
 .costs .rec { background: var(--cream); border-left: 4px solid var(--green); padding: 20px; border-radius: 6px; }
 .costs .rec ol { margin: 0 0 .8em; padding-left: 1.2em; display: grid; gap: 8px; }
 .costs .rec p { margin: 0; color: var(--muted); }
@@ -185,18 +184,19 @@ body.fullview-open { overflow: hidden; }
 .costs tr.total td { font-weight: 700; border-bottom: none; border-top: 2px solid var(--ink); }
 .costs .pill { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--green); color: #fff; white-space: nowrap; }
 .costs .buy-lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; margin-top: 12px; }
-.costs .buy { border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 6px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.costs .buy { border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 6px; padding: 20px; background: var(--paper); display: grid; gap: 8px; align-content: start; }
 .costs .buy header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.costs .buy h3 { margin: 0; }
-.costs .buy h3 a { color: var(--ink); text-decoration: none; }
-.costs .buy h3 a:hover { color: var(--green-dark); text-decoration: underline; }
+.costs .buy h2 { margin: 0; font-size: 1.25rem; }
+.costs .buy h2 a { color: var(--ink); text-decoration: none; }
+.costs .buy h2 a:hover { color: var(--green-dark); text-decoration: underline; }
 .costs .price { font: 700 1.3rem Ubuntu, sans-serif; color: var(--green-dark); }
 .costs .buy td { font-size: .9rem; padding: 5px 6px; }
 .costs .cut { font-size: .82rem; color: var(--muted); margin: 0; }
 .costs .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
-.costs .contacts div { border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+.costs .contacts div { border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 6px; padding: 16px; }
 .costs .contacts b { display: block; }
 @media (max-width: 520px) {
   .costs .buy-lists { grid-template-columns: 1fr; }
 }
 .costs > *, .costs .buy { min-width: 0; }
+.costs .rec p.vat { margin: -4px 0 12px; font-size: .9rem; }

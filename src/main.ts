@@ -26,7 +26,6 @@ const chrome = (route: Route, body: string): string => `
         ${navLink(to("/"), "Overview", route.kind === "home")}
         ${navLink(to("/designs/1"), "Designs", route.kind === "design")}
         ${navLink(to("/photos/1"), "Site photos", route.kind === "photos")}
-        ${navLink(to("/costs"), "Costings", route.kind === "costs")}
         <a class="nav-github" href="${REPO_URL}" target="_blank" rel="noopener" title="Source on GitHub">${githubMark(18)}<span>GitHub</span></a>
       </nav>
     </div>
@@ -57,12 +56,6 @@ const homeView = (): string => `
         <h2>Site photos</h2>
         <p>Three photos of the fence where it meets the oak.</p>
         <span class="card-go">View photos</span>
-      </a>
-      <a class="card" href="${to("/costs")}">
-        <div class="kicker">Costs</div>
-        <h2>Costings and recommendation</h2>
-        <p>What each design costs in materials, which one to build first, and how to get a quote.</p>
-        <span class="card-go">View costings</span>
       </a>
     </div>
   </div>`;
@@ -183,6 +176,7 @@ const costsView = (): string => `
 
     <section class="rec">
       <h2>Recommended approach</h2>
+      <p class="vat">All prices include VAT at 20%.</p>
       <ol>
         <li><b>Now, for about £12:</b> sleeve the top wire with slit 40&nbsp;mm pipe and cable ties (<a href="${to("/designs/1")}">design 1</a>). It takes ten minutes and makes the current crossing safer while the proper stile is built.</li>
         <li><b>First proper stile: the <a href="${to("/designs/2")}">two-step</a>, about £190.</b> Same climb from both sides (ground, 250, 500), no wires cut, and the cheapest of the full stiles apart from the diagonal.</li>
@@ -195,7 +189,7 @@ const costsView = (): string => `
     <section>
       <h2>At a glance</h2>
       <div class="scroll"><table>
-        <thead><tr><th>Design</th><th>What it is</th><th class="num">Postcrete</th><th class="num">Estimate</th></tr></thead>
+        <thead><tr><th>Design</th><th>What it is</th><th class="num">Postcrete</th><th class="num">Estimate inc VAT</th></tr></thead>
         <tbody>${[...costings].sort((a, b) => parseFloat(a.total.slice(1)) - parseFloat(b.total.slice(1))).map(c => `
           <tr><td><a href="${to(`/designs/${c.design}`)}">${esc(c.name)}</a>${c.recommended ? ` <span class="pill">recommended</span>` : ""}</td><td>${esc(c.what)}</td><td class="num">${c.postcrete}</td><td class="num">${c.estimate}</td></tr>`).join("")}
         </tbody>
@@ -204,13 +198,13 @@ const costsView = (): string => `
 
     <section>
       <h2>Buy list per design</h2>
-      <p>Timber is listed in the stock lengths to order; the cut sizes from the drawings come out of these with offcuts to spare. 100 × 100 posts are treated (UC4, ground contact).</p>
+      <p>All prices include VAT at 20%. Timber is listed in the stock lengths to order; the cut sizes from the drawings come out of these with offcuts to spare. 100 × 100 posts are treated (UC4, ground contact).</p>
       <div class="buy-lists">${costings.map(c => `
         <article class="buy">
-          <header><h3><a href="${to(`/designs/${c.design}`)}">${esc(c.name)}</a></h3><span class="price">${c.estimate}</span></header>
+          <header><h2><a href="${to(`/designs/${c.design}`)}">${esc(c.name)}</a></h2><span class="price">${c.estimate}</span></header>
           <div class="scroll"><table><tbody>
             ${c.lines.map(([item, qty, price]) => `<tr><td>${esc(item)}</td><td class="num">${qty}</td><td class="num">${price}</td></tr>`).join("")}
-            <tr class="total"><td>Total</td><td></td><td class="num">${c.total}</td></tr>
+            <tr class="total"><td>Total inc VAT</td><td></td><td class="num">${c.total}</td></tr>
           </tbody></table></div>
           <p class="cut">Cuts: ${esc(c.cuts)}</p>
         </article>`).join("")}
@@ -227,7 +221,7 @@ const costsView = (): string => `
 
     <section>
       <h2>Getting a Homeleigh quote</h2>
-      <p>Email or phone the two-step list above (or whichever design you pick) and ask for a price delivered or for collection. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
+      <p>Email or phone the two-step list above (or whichever design you pick) and ask for a price including VAT, delivered or for collection, so it compares directly with the figures here. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
       <div class="contacts">${branches.map(([name, phone]) => `<div><b>${esc(name)}</b><a href="tel:${phone.replace(/\s/g, "")}">${phone}</a></div>`).join("")}</div>
       <ul>
         <li>Orders: <a href="mailto:orders@homeleighgroup.co.uk">orders@homeleighgroup.co.uk</a></li>
@@ -327,6 +321,13 @@ const paint = (): void => {
     : route.kind === "costs" ? "Costings" : "";
   document.title = title ? `${title} · A stile for Juliet` : "A stile for Juliet";
   if (route.kind === "photos") wireCarousel(route.index);
+  hideFromSearch(route.kind === "costs");
+};
+
+const hideFromSearch = (hidden: boolean): void => {
+  const existing = document.querySelector('meta[name="robots"]');
+  if (hidden && !existing) document.head.insertAdjacentHTML("beforeend", `<meta name="robots" content="noindex">`);
+  if (!hidden) existing?.remove();
 };
 
 const applyToggle = (button: HTMLButtonElement): void => {
