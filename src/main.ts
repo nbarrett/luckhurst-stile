@@ -26,6 +26,7 @@ const chrome = (route: Route, body: string): string => `
         ${navLink(to("/"), "Overview", route.kind === "home")}
         ${navLink(to("/designs/1"), "Designs", route.kind === "design")}
         ${navLink(to("/photos/1"), "Site photos", route.kind === "photos")}
+        ${navLink(to("/costs"), "Costs", route.kind === "costs")}
         <a class="nav-github" href="${REPO_URL}" target="_blank" rel="noopener" title="Source on GitHub">${githubMark(18)}<span>GitHub</span></a>
       </nav>
     </div>
@@ -56,6 +57,12 @@ const homeView = (): string => `
         <h2>Site photos</h2>
         <p>Three photos of the fence where it meets the oak.</p>
         <span class="card-go">View photos</span>
+      </a>
+      <a class="card" href="${to("/costs")}">
+        <div class="kicker">Costs</div>
+        <h2>Costings and recommendation</h2>
+        <p>Materials for each design, including VAT, with shopping lists and which one to build first.</p>
+        <span class="card-go">View costs</span>
       </a>
     </div>
   </div>`;
@@ -321,13 +328,6 @@ const paint = (): void => {
     : route.kind === "costs" ? "Costings" : "";
   document.title = title ? `${title} · A stile for Juliet` : "A stile for Juliet";
   if (route.kind === "photos") wireCarousel(route.index);
-  hideFromSearch(route.kind === "costs");
-};
-
-const hideFromSearch = (hidden: boolean): void => {
-  const existing = document.querySelector('meta[name="robots"]');
-  if (hidden && !existing) document.head.insertAdjacentHTML("beforeend", `<meta name="robots" content="noindex">`);
-  if (!hidden) existing?.remove();
 };
 
 const applyToggle = (button: HTMLButtonElement): void => {

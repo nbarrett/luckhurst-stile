@@ -190,7 +190,7 @@ export const designs: Design[] = [
         items: [
           "Two 100 × 100 fence posts, 1450 high, 300 in the ground, carry the top rail; hold the tops.",
           "A Ø100 round post under each board end, and one block where the boards cross, screwed through both, so they form a rigid X.",
-          "Nothing is bolted to the fence posts: six holes, no bolts."
+          "Nothing is fixed to the fence posts apart from the top rail, which has one coach screw into each post. Six holes, no bolts."
         ]
       },
       {

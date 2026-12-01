@@ -112,6 +112,8 @@ body:has(.wrap-fit) footer { display: none; }
 }
 @media (max-width: 520px) {
   .notes-inline { grid-template-columns: 1fr; }
+  .topbar nav a { padding: 6px 8px; }
+  .topbar nav a.nav-github span { display: none; }
 }
 
 @media (max-height: 820px) {
