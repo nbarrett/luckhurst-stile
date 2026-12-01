@@ -466,12 +466,12 @@ def simple():
     parts = [timber(1.5, 0.05, 0.225, (0.5, 0.225, 0), math.pi / 2, "plank"),
              Cyl(0.05, 0, 0.2, 0.5, 0.7), Cyl(0.05, 0, 0.2, 0.5, -0.7),
              post(0.15, 0, 1.45), post(0.95, 0, 1.45),
-             timber(0.7, 0.075, 0.05, (0.55, 0.1625, 0))]
+             timber(0.9, 0.075, 0.05, (0.55, 0.1625, -0.075))]
     for x in (0.225, 0.875):
         parts += [timber(0.05, 0.1, 0.9, (x, 0.4, 0)), post(x, 0.4, 0.35), post(x, -0.4, 0.35)]
     for s in (1, -1):
         parts.append(timber(0.7, 0.05, 0.225, (0.55, 0.475, 0.3 * s)))
-    parts += [timber(0.7, 0.075, 0.05, (0.55, 0.9225, 0.07)),
+    parts += [timber(0.9, 0.075, 0.05, (0.55, 0.9225, 0.075)),
               timber(0.45, 0.1, 0.05, (-0.025, 1.2, -0.075))]
     tubes = [dict(h=0.98, x0=0.1, x1=1.0)]
     fe = (cl_front(0.5) + tread_vdims_front(fx(1.3), [0.25, 0.5], fx(1.0))
@@ -492,6 +492,7 @@ def simple():
                 notes=["Lower step centre line 500 from the tree face.",
                        "All four wires stay. The bearers and the lower plank pass under the bottom wire (580); the top wire runs over the top rail in a slit pipe.",
                        "Each upper step sits on two bearers bolted to the posts, with a short post under each bearer end. The lower plank rests on a bottom rail and two round posts.",
+                       "Top and bottom rails are 900 long, bolted across the faces of both posts (top rail Side A, bottom rail Side B), one M10 × 160 at each post.",
                        "Rises: ground to 250, 250 to 500, then about 480 over the tubed top wire.",
                        "The oak batten is optional: a handhold nailed to the oak, or screwed to the near post."])
 

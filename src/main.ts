@@ -180,7 +180,7 @@ const costsView = (): string => `
       <ol>
         <li><b>Now, for about £12:</b> sleeve the top wire with slit 40&nbsp;mm pipe and cable ties (<a href="${to("/designs/1")}">design 1</a>). It takes ten minutes and makes the current crossing safer while the proper stile is built.</li>
         <li><b>First proper stile: the <a href="${to("/designs/2")}">two-step</a>, about £205.</b> Same climb from both sides (ground, 250, 500), no wires cut, the two upper steps tied together across the fence, and the cheapest of the full stiles apart from the diagonal.</li>
-        <li><b>If Juliet wants more to hold on to: the <a href="${to("/designs/3")}">simple stile</a>, about £230.</b> Around £40 more buys tall posts on both sides to grip.</li>
+        <li><b>If Juliet wants more to hold on to: the <a href="${to("/designs/3")}">simple stile</a>, about £235.</b> Around £40 more buys tall posts on both sides to grip.</li>
         <li><b>If the ground is soft by the oak: the <a href="${to("/designs/6")}">strapped stile</a>, about £260.</b> It braces against the trunk with padded ratchet straps, so nothing is screwed or nailed into the tree.</li>
       </ol>
       <p>The ladder is the most expensive and the bulkiest; worth it only if the shallower climb matters more than cost.</p>

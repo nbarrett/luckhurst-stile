@@ -349,10 +349,10 @@ function roundPost(r, y0, y1, x, z, grey){
 }
 const boltGeo = new THREE.CylinderGeometry(0.013, 0.013, 0.009, 6);
 const washerGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.003, 18);
-function bolt(x, y, z, axis){
+function bolt(x, y, z, axis, dir){
   for (const [g, off] of [[washerGeo, 0], [boltGeo, 0.005]]){
     const m = new THREE.Mesh(g, metalMat); m.position.set(x, y, z);
-    const s = Math.sign(axis === 'x' ? x - 0.5 : axis === 'z' ? z : 1) || 1;
+    const s = dir || Math.sign(axis === 'x' ? x - 0.5 : axis === 'z' ? z : 1) || 1;
     if (axis === 'x'){ m.rotation.z = Math.PI / 2; m.position.x += s * off; }
     else if (axis === 'z'){ m.rotation.x = Math.PI / 2; m.position.z += s * off; }
     else m.position.y += off;
@@ -373,13 +373,16 @@ antiSlip(0.2, 1.46, 0.5, 0.25, 0);
 for (const z of [0.7, -0.7]){ roundPost(0.05, -0.02, 0.2, 0.5, z); bolt(0.5, 0.251, z, 'y'); }
 // two stile posts in the fence line; the tops are the hand holds
 for (const x of [0.15, 0.95]) timber(1.47, 0.1, 0.1, { pos: [x, 0.715, 0], vertical: true });
-// bottom rail between the posts: the plank sits on it where it crosses the fence
-timber(0.7, 0.075, 0.05, { pos: [0.55, 0.1625, 0] });
+// bottom rail bolted across the Side B faces of the posts: the plank sits on it where it crosses the fence
+timber(0.9, 0.075, 0.05, { pos: [0.55, 0.1625, -0.075] });
+for (const x of [0.15, 0.95]){ bolt(x, 0.1625, -0.101, 'z', -1); bolt(x, 0.1625, 0.051, 'z', 1); }
 // two bearers bolted to the inside faces of the posts, running across the fence under the bottom wire,
 // each end on a short post
 for (const x of [0.225, 0.875]){
   timber(0.05, 0.1, 0.9, { pos: [x, 0.4, 0] });
-  bolt(x + (x < 0.5 ? 0.026 : -0.026), 0.4, 0, 'x');
+  // M10 through post and bearer: head on the outer face of the post, nut on the inner face of the bearer
+  bolt(x < 0.5 ? 0.099 : 1.001, 0.4, 0, 'x');
+  bolt(x < 0.5 ? 0.251 : 0.849, 0.4, 0, 'x', x < 0.5 ? 1 : -1);
   for (const z of [-0.4, 0.4]) timber(0.35, 0.1, 0.1, { pos: [x, 0.175, z], vertical: true });
 }
 // upper step each side, on the bearers, top at 500
@@ -388,11 +391,13 @@ for (const z of [-0.3, 0.3]){
   antiSlip(0.67, 0.2, 0.55, 0.5, z);
   for (const x of [0.225, 0.875]) bolt(x, 0.501, z, 'y');
 }
-// top rail carries the top wire
-timber(0.7, 0.075, 0.05, { pos: [0.55, 0.9225, 0.07] });
+// top rail bolted across the Side A faces of the posts; the top wire sits on it
+timber(0.9, 0.075, 0.05, { pos: [0.55, 0.9225, 0.075] });
+for (const x of [0.15, 0.95]){ bolt(x, 0.9225, 0.101, 'z', 1); bolt(x, 0.9225, -0.051, 'z', -1); }
 // optional batten nailed to the oak, screwed to the near post
 timber(0.45, 0.1, 0.05, { pos: [-0.025, 1.2, -0.075] });
-for (const [x, y] of [[-0.07, 1.17], [-0.07, 1.23], [0.15, 1.17], [0.15, 1.23]]) bolt(x, y, 0.1, 'z');
+for (const [x, y] of [[-0.07, 1.17], [-0.07, 1.23], [0.15, 1.17], [0.15, 1.23]]) bolt(x, y, -0.101, 'z', -1);
+for (const y of [1.17, 1.23]) bolt(0.15, y, 0.051, 'z', 1);
 
 // ---------- fence: posts, barbed wire, pipe ----------
 const supports = [];

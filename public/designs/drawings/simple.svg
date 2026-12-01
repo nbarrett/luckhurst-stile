@@ -53,16 +53,16 @@
   <rect x="446.2" y="432.5" width="25.0" height="87.5" class="timber"/>
   <rect x="446.2" y="520.0" width="25.0" height="112.5" class="buried"/>
   <rect x="290.0" y="395.0" width="175.0" height="12.5" class="timber"/>
+  <rect x="265.0" y="470.0" width="225.0" height="18.8" class="timber"/>
   <rect x="177.5" y="207.5" width="112.5" height="25.0" class="timber"/>
   <rect x="336.9" y="457.5" width="56.2" height="12.5" class="plank"/>
   <rect x="265.0" y="157.5" width="25.0" height="362.5" class="timber"/>
   <rect x="265.0" y="520.0" width="25.0" height="150.0" class="buried"/>
   <rect x="465.0" y="157.5" width="25.0" height="362.5" class="timber"/>
   <rect x="465.0" y="520.0" width="25.0" height="150.0" class="buried"/>
-  <rect x="290.0" y="470.0" width="175.0" height="18.8" class="timber"/>
   <rect x="290.0" y="407.5" width="12.5" height="25.0" class="timber"/>
   <rect x="452.5" y="407.5" width="12.5" height="25.0" class="timber"/>
-  <rect x="290.0" y="280.0" width="175.0" height="18.8" class="timber"/>
+  <rect x="265.0" y="280.0" width="225.0" height="18.8" class="timber"/>
   <rect x="290.0" y="395.0" width="175.0" height="12.5" class="timber"/>
   <rect x="283.8" y="432.5" width="25.0" height="87.5" class="timber"/>
   <rect x="283.8" y="520.0" width="25.0" height="112.5" class="buried"/>
@@ -109,10 +109,10 @@
   <rect x="772.5" y="520.0" width="25.0" height="112.5" class="buried"/>
   <rect x="1122.5" y="470.0" width="25.0" height="50.0" class="round"/>
   <rect x="1122.5" y="520.0" width="25.0" height="112.5" class="buried"/>
-  <rect x="953.8" y="470.0" width="12.5" height="18.8" class="timber"/>
+  <rect x="972.5" y="470.0" width="12.5" height="18.8" class="timber"/>
   <rect x="856.9" y="395.0" width="56.2" height="12.5" class="timber"/>
   <rect x="1006.9" y="395.0" width="56.2" height="12.5" class="timber"/>
-  <rect x="936.2" y="280.0" width="12.5" height="18.8" class="timber"/>
+  <rect x="935.0" y="280.0" width="12.5" height="18.8" class="timber"/>
   <rect x="847.5" y="407.5" width="225.0" height="25.0" class="timber"/>
   <rect x="847.5" y="432.5" width="25.0" height="87.5" class="timber"/>
   <rect x="847.5" y="520.0" width="25.0" height="112.5" class="buried"/>
@@ -154,7 +154,7 @@
   <text x="640.0" y="1001.5" class="lab" text-anchor="end">fence wires</text>
   <circle cx="365.0" cy="1165.0" r="12.5" class="round"/>
   <circle cx="365.0" cy="815.0" r="12.5" class="round"/>
-  <polygon points="465.0,996.2 465.0,983.8 290.0,983.8 290.0,996.2" class="timber"/>
+  <polygon points="490.0,977.5 490.0,965.0 265.0,965.0 265.0,977.5" class="timber"/>
   <polygon points="393.1,802.5 336.9,802.5 336.9,1177.5 393.1,1177.5" class="plank"/>
   <polygon points="308.8,1102.5 308.8,1077.5 283.8,1077.5 283.8,1102.5" class="timber"/>
   <polygon points="308.8,902.5 308.8,877.5 283.8,877.5 283.8,902.5" class="timber"/>
@@ -164,7 +164,7 @@
   <polygon points="465.0,1102.5 465.0,877.5 452.5,877.5 452.5,1102.5" class="timber"/>
   <polygon points="465.0,1093.1 465.0,1036.9 290.0,1036.9 290.0,1093.1" class="timber"/>
   <polygon points="465.0,943.1 465.0,886.9 290.0,886.9 290.0,943.1" class="timber"/>
-  <polygon points="465.0,1013.8 465.0,1001.2 290.0,1001.2 290.0,1013.8" class="timber"/>
+  <polygon points="490.0,1015.0 490.0,1002.5 265.0,1002.5 265.0,1015.0" class="timber"/>
   <polygon points="290.0,977.5 290.0,965.0 177.5,965.0 177.5,977.5" class="timber"/>
   <polygon points="290.0,1002.5 290.0,977.5 265.0,977.5 265.0,1002.5" class="timber"/>
   <polygon points="490.0,1002.5 490.0,977.5 465.0,977.5 465.0,1002.5" class="timber"/>
@@ -186,7 +186,7 @@
   <text x="706.0" y="750.0" class="note" text-anchor="start">• 1500 × 225 × 50</text>
   <text x="706.0" y="768.0" class="note" text-anchor="start">• 2 × Round post Ø100 × 650</text>
   <text x="706.0" y="786.0" class="note" text-anchor="start">• 2 × Post 100 × 100 × 2050</text>
-  <text x="706.0" y="804.0" class="note" text-anchor="start">• 2 × 700 × 75 × 50</text>
+  <text x="706.0" y="804.0" class="note" text-anchor="start">• 2 × 900 × 75 × 50</text>
   <text x="706.0" y="822.0" class="note" text-anchor="start">• 2 × 900 × 100 × 50</text>
   <text x="706.0" y="840.0" class="note" text-anchor="start">• 4 × Post 100 × 100 × 800</text>
   <text x="706.0" y="858.0" class="note" text-anchor="start">• 2 × 700 × 225 × 50</text>
@@ -199,7 +199,9 @@
   <text x="706.0" y="1003.0" class="note" text-anchor="start">   the top wire runs over the top rail in a slit pipe.</text>
   <text x="706.0" y="1023.0" class="note" text-anchor="start">• Each upper step sits on two bearers bolted to the posts, with a short post under each</text>
   <text x="706.0" y="1040.0" class="note" text-anchor="start">   bearer end. The lower plank rests on a bottom rail and two round posts.</text>
-  <text x="706.0" y="1060.0" class="note" text-anchor="start">• Rises: ground to 250, 250 to 500, then about 480 over the tubed top wire.</text>
-  <text x="706.0" y="1080.0" class="note" text-anchor="start">• The oak batten is optional: a handhold nailed to the oak, or screwed to the near post.</text>
+  <text x="706.0" y="1060.0" class="note" text-anchor="start">• Top and bottom rails are 900 long, bolted across the faces of both posts (top rail</text>
+  <text x="706.0" y="1077.0" class="note" text-anchor="start">   Side A, bottom rail Side B), one M10 × 160 at each post.</text>
+  <text x="706.0" y="1097.0" class="note" text-anchor="start">• Rises: ground to 250, 250 to 500, then about 480 over the tubed top wire.</text>
+  <text x="706.0" y="1117.0" class="note" text-anchor="start">• The oak batten is optional: a handhold nailed to the oak, or screwed to the near post.</text>
   <text x="1310.0" y="1266.0" class="lab" text-anchor="end">All dimensions in mm. Drawn to scale. Wire heights estimated from photos; check on site.</text>
 </svg>
