@@ -10,7 +10,12 @@
 :root[data-theme="dark"]{--panel:rgba(24,28,26,.86);--ink:#e8ece9;--muted:#a9b3ad;--btn:#2a302d;--btnb:#3d4641;--accent:#8fd19b}
 html,body{margin:0;height:100%;overflow:hidden;background:#cfd6d3;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
 #app{position:fixed;inset:0}
-.panel{position:fixed;left:16px;top:16px;max-width:350px;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:12px 14px;box-shadow:0 4px 22px rgba(0,0,0,.18);z-index:5}
+.panel{position:fixed;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:8px 12px;box-shadow:0 4px 22px rgba(0,0,0,.18);z-index:5}
+.panel h1{flex:none}
+.panel .btns{margin-top:0}
+.panel details{position:static}
+.panel details summary{margin-top:0;white-space:nowrap}
+.panel details[open] ul{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;max-height:55vh;overflow:auto;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:10px 14px 10px 30px;box-shadow:0 4px 22px rgba(0,0,0,.18)}
 h1{font-size:16px;margin:0 0 2px}
 .panel p{margin:3px 0;color:var(--muted);font-size:12.5px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -24,13 +29,18 @@ details li{margin:3px 0}
 .lbl span{padding:3px 7px;border-radius:6px;background:rgba(18,22,20,.8);color:#fff}
 .lbl.warn span{background:rgba(150,72,8,.88)}
 .lbl.side span{background:rgba(255,255,255,.85);color:#111;font-weight:600}
-@media (max-width:640px){.panel{left:8px;right:8px;top:auto;bottom:8px;max-width:none;padding:10px 12px}.lbl{font-size:10.5px}}
+.lbl span{position:relative;z-index:1}
+.lbl b.lead{position:absolute;height:1.5px;background:rgba(255,255,255,.85);box-shadow:0 0 0 .5px rgba(0,0,0,.5);transform-origin:0 50%;pointer-events:none}
+@media (max-width:640px){.panel{gap:6px 10px;padding:8px 10px}.panel p{display:none}.lbl{font-size:10.5px}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 </head>
 <body>
+<a id="site-back" href="/luckhurst-stile/designs/3" style="position:fixed;right:16px;top:16px;z-index:6;background:#fff;color:#1f5c3a;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:8px;text-decoration:none;box-shadow:0 4px 22px rgba(0,0,0,.18);display:none">&larr; Back to the site</a>
+<script>if(window.top===window)document.getElementById("site-back").style.display="block";</script>
+
 <div id="app"></div>
 <div class="panel">
   <h1>Simple stile by the oak</h1>
@@ -40,11 +50,11 @@ details li{margin:3px 0}
   <details>
     <summary>How it's built</summary>
     <ul>
-      <li>Two 100 × 100 posts in the fence line, 1450 above ground and about 600 into it, rammed with stone. That's what stops it wobbling.</li>
+      <li>Two 100 × 100 posts in the fence line, 1450 above ground and 300 into it, set in postcrete. At that depth the steps and rails tie the frame together, which is what stops it wobbling.</li>
       <li>The post tops are the hand holds, so there's something to grip on both sides all the way over.</li>
-      <li>Upper step runs along the fence between the posts, top at 600, on cleats.</li>
-      <li>Lower step crosses the fence on a Ø100 round post at each end, top at 300, propped in the middle by the bottom rail.</li>
-      <li>The top wire runs over the top rail inside the slit pipe. The lower wires are cut and stapled off to the posts.</li>
+      <li>Upper step each side of the fence, 700 × 225, top at 500, on two bearers bolted to the posts. Each bearer runs across the fence under the bottom wire, with a short post under each end.</li>
+      <li>Lower step crosses the fence under the bottom wire, top at 250, on a Ø100 round post at each end and resting on the bottom rail in the middle.</li>
+      <li>No wire is cut. The top wire stays at 980 and runs over the top rail inside the slit pipe; the three lower wires carry on past the posts as before.</li><li>Rises are ground → 250 → 500, then about 480 over the tubed top wire. Same from both sides.</li>
       <li>Optional: one batten nailed to the oak and screwed to the near post. Galvanised nails, and tell the landowner, as metal in the trunk is a hazard if it's ever felled.</li>
       <li>The two middle wire heights are estimated from the photos.</li>
     </ul>
@@ -52,6 +62,7 @@ details li{margin:3px 0}
 </div>
 <script type="module">
 import * as THREE from 'three';
+import { declutter } from './declutter.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
@@ -356,19 +367,27 @@ function antiSlip(w, d, x, y, z, rotY = 0){
 }
 
 // ---------- the stile ----------
-// lower step: one plank across the fence on a round post at each end
-timber(1.5, 0.05, 0.225, { pos: [0.5, 0.275, 0], rotY: Math.PI / 2 });
-antiSlip(0.2, 1.46, 0.5, 0.3, 0);
-for (const z of [0.7, -0.7]){ roundPost(0.05, -0.02, 0.25, 0.5, z); bolt(0.5, 0.301, z, 'y'); }
+// lower step: one plank across the fence, under the bottom wire, on a round post at each end
+timber(1.5, 0.05, 0.225, { pos: [0.5, 0.225, 0], rotY: Math.PI / 2 });
+antiSlip(0.2, 1.46, 0.5, 0.25, 0);
+for (const z of [0.7, -0.7]){ roundPost(0.05, -0.02, 0.2, 0.5, z); bolt(0.5, 0.251, z, 'y'); }
 // two stile posts in the fence line; the tops are the hand holds
 for (const x of [0.15, 0.95]) timber(1.47, 0.1, 0.1, { pos: [x, 0.715, 0], vertical: true });
-// bottom rail props the lower step at mid-span
-timber(0.7, 0.075, 0.05, { pos: [0.55, 0.2125, 0] });
-// upper step along the fence, on cleats
-for (const x of [0.225, 0.875]) timber(0.05, 0.1, 0.2, { pos: [x, 0.5, 0] });
-timber(0.7, 0.05, 0.225, { pos: [0.55, 0.575, 0] });
-antiSlip(0.67, 0.2, 0.55, 0.6, 0);
-for (const x of [0.25, 0.85]) for (const z of [-0.07, 0.07]) bolt(x, 0.601, z, 'y');
+// bottom rail between the posts: the plank sits on it where it crosses the fence
+timber(0.7, 0.075, 0.05, { pos: [0.55, 0.1625, 0] });
+// two bearers bolted to the inside faces of the posts, running across the fence under the bottom wire,
+// each end on a short post
+for (const x of [0.225, 0.875]){
+  timber(0.05, 0.1, 0.9, { pos: [x, 0.4, 0] });
+  bolt(x + (x < 0.5 ? 0.026 : -0.026), 0.4, 0, 'x');
+  for (const z of [-0.4, 0.4]) timber(0.35, 0.1, 0.1, { pos: [x, 0.175, z], vertical: true });
+}
+// upper step each side, on the bearers, top at 500
+for (const z of [-0.3, 0.3]){
+  timber(0.7, 0.05, 0.225, { pos: [0.55, 0.475, z] });
+  antiSlip(0.67, 0.2, 0.55, 0.5, z);
+  for (const x of [0.225, 0.875]) bolt(x, 0.501, z, 'y');
+}
 // top rail carries the top wire
 timber(0.7, 0.075, 0.05, { pos: [0.55, 0.9225, 0.07] });
 // optional batten nailed to the oak, screwed to the near post
@@ -407,7 +426,6 @@ for (const h of WIRES){
   for (let i = 0; i < supports.length - 1; i++){
     const a = supports[i], b = supports[i + 1];
     if (a === -1.15) continue;
-    if (h !== 0.98 && a === 0.15) continue;
     const n = Math.max(4, Math.ceil((b - a) / 0.1));
     const pts = []; for (let k = 0; k <= n; k++){ const x = a + (b - a) * k / n; pts.push(new THREE.Vector3(x, wireY(x, h), WZ)); }
     geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.0019, 5, false));
@@ -416,7 +434,6 @@ for (const h of WIRES){
   for (let x = -28 + rnd() * 0.1; x < 30; x += 0.12){
     if (x > -1.2 && x < 0.0) continue;
     if (h === 0.98 && x > 0.1 && x < 1.0) continue;
-    if (h !== 0.98 && x > 0.15 && x < 0.95) continue;
     barbMats.push(new THREE.Matrix4().compose(new THREE.Vector3(x, wireY(x, h), WZ), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), rnd() * TAU), new THREE.Vector3(1, 1, 1)));
   }
 }
@@ -424,11 +441,11 @@ for (const h of WIRES){
 // slit MDPE pipe over the top wire, slit underneath
 {
   const gap = 0.55, len = 0.9;
-  const g = new THREE.CylinderGeometry(0.017, 0.017, len, 32, 1, true, 1.5 * Math.PI + gap / 2, TAU - gap);
+  const g = new THREE.CylinderGeometry(0.025, 0.025, len, 32, 1, true, 1.5 * Math.PI + gap / 2, TAU - gap);
   const pipe = new THREE.Mesh(g, pipeMat); pipe.rotation.z = Math.PI / 2; pipe.position.set(0.55, 0.98, WZ); pipe.castShadow = true; scene.add(pipe);
   for (const x of [0.13, 0.55, 0.97]){
-    const t = new THREE.Mesh(new THREE.TorusGeometry(0.0182, 0.0019, 6, 28), tieMat); t.rotation.y = Math.PI / 2; t.position.set(x, 0.98, WZ); scene.add(t);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.007), tieMat); head.position.set(x, 1.0, WZ); scene.add(head);
+    const t = new THREE.Mesh(new THREE.TorusGeometry(0.0262, 0.0019, 6, 28), tieMat); t.rotation.y = Math.PI / 2; t.position.set(x, 0.98, WZ); scene.add(t);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.007), tieMat); head.position.set(x, 1.008, WZ); scene.add(head);
   }
 }
 
@@ -541,15 +558,16 @@ function label(text, x, y, z, cls = ''){
   const o = new CSS2DObject(d); o.position.set(x, y, z); o.center.set(cls === 'side' ? 0.5 : 0.04, 0.5);
   scene.add(o); labels.push(o);
 }
-label('Lower step: one plank 1500 × 225 × 50, top at 300', 0.5, 0.3, 0.62);
+label('Lower step: one plank 1500 × 225 × 50, top at 250', 0.5, 0.25, 0.62);
 label('Ø100 round post at each end', 0.5, 0.15, -0.75);
-label('Upper step along the fence, top at 600', 0.6, 0.6, -0.1);
+label('Upper step each side, top at 500', 0.6, 0.5, -0.3);
+label('Bearer bolted to each post, short post under each end', 0.875, 0.3, 0.4);
 label('Two 100 × 100 posts, 1450 high: hold the tops', 0.95, 1.45, 0);
 label('Top rail carries the top wire', 0.7, 0.92, 0.095);
-label('Bottom rail props the lower step', 0.75, 0.21, 0.03);
-label('Lower wires cut and stapled off to the posts', 0.95, 0.75, 0.07);
+label('Plank rests on the bottom rail', 0.75, 0.2, 0.03);
+label('All four wires stay, uncut', 1.3, wireY(1.3, 0.64), WZ);
 label('Optional batten nailed to the oak', -0.05, 1.25, 0.1);
-label('Slit blue pipe over the top wire (980)', 0.35, 1.0, WZ);
+label('Slit 40 mm blue pipe over the top wire (980)', 0.35, 1.0, WZ);
 label('Wires at about 830 and 640 (estimated)', 2.2, wireY(2.2, 0.83), WZ, 'warn');
 label('Bottom wire 580', 2.4, wireY(2.4, 0.58), WZ);
 label('Side A', 0.5, 0.02, 1.35, 'side');
@@ -591,6 +609,7 @@ renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
+  if (showLabels) declutter(labels);
 });
 window.__ready = true;
 </script>

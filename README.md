@@ -2,14 +2,17 @@
 
 Proposed designs for a stile over the barbed-wire fence into New Luckhurst Wood beside the oak, so Juliet can cross safely from either side instead of crawling under the wire.
 
-The site has one page per design (a 2D measured drawing and two interactive 3D models) and a page of site photos. Each page has its own URL, with a side nav to move between them.
+The site has one page per design, each with an interactive 3D model and a 2D measured drawing, and a page of site photos. Each page has its own URL, with a side nav to move between them.
 
 | Route | Shows |
 |---|---|
 | `/` | Overview with a card per design |
-| `/designs/1` | Two-step stile drawing |
-| `/designs/2` | Strapped-to-the-oak 3D model |
-| `/designs/3` | Simple two-post 3D model |
+| `/designs/1` | The minimum viable proposition |
+| `/designs/2` | Two-step stile |
+| `/designs/3` | Simple two-post stile |
+| `/designs/4` | Ladder-frame stile |
+| `/designs/5` | Crossed diagonal-step stile |
+| `/designs/6` | Strapped to the oak |
 | `/photos/1` – `/photos/3` | Site photos |
 
 ## Running it

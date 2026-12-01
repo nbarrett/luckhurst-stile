@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crossed Step Stile</title>
+<link rel="stylesheet" href="scene.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<a id="site-back" href="/luckhurst-stile/designs/5" style="position:fixed;right:16px;top:16px;z-index:6;background:#fff;color:#1f5c3a;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:8px;text-decoration:none;box-shadow:0 4px 22px rgba(0,0,0,.18);display:none">&larr; Back to the site</a>
+<script>if(window.top===window)document.getElementById("site-back").style.display="block";</script>
+
+<div id="app"></div>
+<div class="panel">
+  <h1>Crossed diagonal-step stile</h1>
+  <p>Drag to look round, scroll or pinch to zoom.</p>
+  <div class="btns" id="views"></div>
+  <div class="btns"><button id="lblBtn" class="on">Labels</button></div>
+  <details>
+    <summary>How it's built</summary>
+    <ul>
+      <li>Two 100 × 100 posts in the fence line, 800 apart, 1450 above ground and 300 into it in postcrete. They carry the top rail and give you handholds; they don't carry the steps.</li>
+      <li>Two boards, each 225 × 50, pass through the gap between the posts, each angled 20° off straight-across, and cross each other in a narrow X, one above the other. At the outer ends they are about 400 apart.</li>
+      <li>Low board: 1600 long, top at 250, running one way. High board: 1200 long, top at 500, crossing above it the other way. Both pass under the bottom wire.</li>
+      <li>To cross: step up onto the low board, then up onto the high board where it crosses above, step over the top rail, onto the high board on the far side, down to the low board and down to the ground. Even rises of 250, 250, then about 480 over the tubed top wire.</li>
+      <li>Each board sits on a Ø100 round post at each end (300 in the ground), screwed down. Where the boards cross, one 100 × 100 block 200 tall sits between them, screwed through both. That locks the two boards into a rigid X on four feet, with nothing bolted to the fence posts.</li>
+      <li>No wire is cut. The top wire stays at 980 and runs over a top rail inside a slit 40 mm blue pipe; the three lower wires carry on past the posts and the boards pass under them.</li>
+      <li>Why it works: the feet move forward and sideways as well as up, so it's never a ladder climb, and both boards give long treads to stand on while you swap feet. Each board spans less than a metre between supports, so 50 thick timber hardly flexes under an adult.</li>
+      <li>Parts list: 2 fence posts, 4 round posts, 2 boards, 1 block, 1 top rail, a length of pipe and a box of screws. Six holes, no bolts.</li>
+      <li>The two middle wire heights are estimated from the photos.</li>
+    </ul>
+  </details>
+</div>
+<script type="module">
+import { createScene } from './scene.js';
+const PA = 0.15, PB = 0.95, XM = 0.5;
+// each board 20° off straight-across, so they cross at 40°
+const TH = 20 * Math.PI / 180, SN = Math.sin(TH), CS = Math.cos(TH);
+const lo = d => [XM + d * SN, d * CS];
+const hi = d => [XM + d * SN, -d * CS];
+const onLo = (x, z, w, l) => Math.abs((x - XM) * CS - z * SN) < w && Math.abs((x - XM) * SN + z * CS) < l;
+const onHi = (x, z, w, l) => Math.abs((x - XM) * CS + z * SN) < w && Math.abs((x - XM) * SN - z * CS) < l;
+const ROT_LO = -(Math.PI / 2 - TH), ROT_HI = Math.PI / 2 - TH;
+const S = createScene({
+  posts: [PA, PB],
+  flat: (h, a) => h === 0.98 && a === PA,
+  tubes: [{ h: 0.98, x0: PA + 0.02, x1: PB - 0.02, ties: 3 }],
+  patches: [['88,68,46', 0.9, XM, 0, 1.6, 1.6]],
+  underStile: (x, z) => onLo(x, z, 0.3, 0.95) || onHi(x, z, 0.3, 0.75),
+  fenceGap: [0.05, 1.05],
+  treadLeaves: [[4, ...[lo(0.5)[0], 0.25, lo(0.5)[1]], 0.2, 0.2], [4, hi(-0.35)[0], 0.5, hi(-0.35)[1], 0.2, 0.2]],
+});
+const { timber, post, roundPost, antiSlip, label, wireY, WZ, inTrunk } = S;
+for (const x of [PA, PB]) post(x, 0, 1.45);
+// top rail carries the top wire
+timber(0.7, 0.075, 0.05, { pos: [(PA + PB) / 2, 0.9225, 0.07] });
+// low board, top at 250
+timber(1.6, 0.05, 0.225, { pos: [XM, 0.225, 0], rotY: ROT_LO });
+antiSlip(1.56, 0.2, XM, 0.25, 0, ROT_LO);
+for (const d of [0.62, -0.62]){ const [x, z] = lo(d); if (inTrunk(x, z, 0.06)) console.warn('low post hits trunk'); roundPost(0.05, 0, 0.2, x, z); }
+// one block where the boards cross ties them into a rigid X
+timber(0.1, 0.2, 0.1, { pos: [XM, 0.35, 0] });
+// high board, top at 500, crossing above
+timber(1.2, 0.05, 0.225, { pos: [XM, 0.475, 0], rotY: ROT_HI });
+antiSlip(1.16, 0.2, XM, 0.5, 0, ROT_HI);
+for (const d of [0.45, -0.45]){ const [x, z] = hi(d); if (inTrunk(x, z, 0.06)) console.warn('high post hits trunk'); roundPost(0.05, 0, 0.45, x, z); }
+label('1. Step onto the low board, top at 250', lo(0.62)[0], 0.25, lo(0.62)[1]);
+label('2. Up onto the high board, top at 500', hi(-0.4)[0], 0.5, hi(-0.4)[1]);
+label('3. Over the tubed top wire, about 480', 0.55, 0.98, WZ + 0.05);
+label('Then down the same way on Side B', hi(0.4)[0], 0.5, hi(0.4)[1]);
+label('Low board 1600 × 225 crosses under the high one', lo(-0.6)[0], 0.25, lo(-0.6)[1]);
+label('One block where they cross, screwed through both', XM + 0.12, 0.35, 0);
+label('Ø100 round post under each board end', hi(0.45)[0], 0.2, hi(0.45)[1]);
+label('Two 100 × 100 posts, 1450 high: hold the tops', PB, 1.45, 0);
+label('All four wires stay, uncut', 1.6, wireY(1.6, 0.64), WZ);
+label('Side A', 1.4, 0.02, 1.3, 'side');
+label('Side B', 0.3, 0.02, -1.3, 'side');
+S.start({
+  'Side A': { p: [2.3, 1.5, 2.3], t: [0.6, 0.45, 0] },
+  'Side B': { p: [1.2, 1.5, -2.6], t: [0.6, 0.45, 0] },
+  'From above': { p: [0.7, 3.4, 0.4], t: [0.6, 0.3, 0] },
+  'Along the fence': { p: [3.8, 1.1, 0.3], t: [0.6, 0.45, 0] },
+  'Wide': { p: [5.5, 3.2, 5.0], t: [0.3, 0.6, 0] },
+});
+</script>
+</body>
+</html>

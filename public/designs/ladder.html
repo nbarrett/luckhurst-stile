@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder Frame Stile</title>
+<link rel="stylesheet" href="scene.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<a id="site-back" href="/luckhurst-stile/designs/4" style="position:fixed;right:16px;top:16px;z-index:6;background:#fff;color:#1f5c3a;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:8px;text-decoration:none;box-shadow:0 4px 22px rgba(0,0,0,.18);display:none">&larr; Back to the site</a>
+<script>if(window.top===window)document.getElementById("site-back").style.display="block";</script>
+
+<div id="app"></div>
+<div class="panel">
+  <h1>Ladder-frame stile</h1>
+  <p>Drag to look round, scroll or pinch to zoom.</p>
+  <div class="btns" id="views"></div>
+  <div class="btns"><button id="lblBtn" class="on">Labels</button></div>
+  <details>
+    <summary>How it's built</summary>
+    <ul>
+      <li>A step-ladder stile. Two 100 × 100 posts in the fence line, 800 apart, 1450 above ground and 300 into it in postcrete. The post tops are the handholds.</li>
+      <li>No wire is cut. The top wire stays at 980 and runs over a top rail between the posts inside a slit 40 mm blue pipe. The three lower wires carry on past the posts untouched.</li>
+      <li>Two cross-bearers, 100 × 50, bolted to the inside faces of the posts and running across the fence under the bottom wire, top at 450. A short 100 × 100 post under each end.</li>
+      <li>Two treads each side, parallel to the fence, 900 × 225. The inner one sits on the bearers, top at 500. The outer one is lower, top at 250, on two short posts.</li>
+      <li>Rises are ground → 250 → 500, then about 480 over the tubed top wire. Same from both sides.</li>
+      <li>Simple to build from standard timber. Every tread rests on a bearer or a post, and every bearer is bolted to a post.</li>
+      <li>The two middle wire heights are estimated from the photos.</li>
+    </ul>
+  </details>
+</div>
+<script type="module">
+import { createScene } from './scene.js';
+const PA = 0.15, PB = 0.95, XM = (PA + PB) / 2;
+const S = createScene({
+  posts: [PA, PB],
+  flat: (h, a) => h === 0.98 && a === PA,
+  tubes: [{ h: 0.98, x0: PA + 0.02, x1: PB - 0.02, ties: 3 }],
+  patches: [['88,68,46', 0.9, XM, 0, 1.3, 2.0], ['88,68,46', 0.7, XM, 0, 1.1, 0.4]],
+  underStile: (x, z) => Math.abs(x - XM) < 0.5 && Math.abs(z) < 0.75,
+  fenceGap: [0.05, 1.05],
+  treadLeaves: [[4, XM, 0.5, 0.3, 0.8, 0.18], [3, XM, 0.5, -0.3, 0.8, 0.18], [3, XM, 0.25, 0.6, 0.8, 0.18], [3, XM, 0.25, -0.6, 0.8, 0.18]],
+});
+const { timber, post, bolt, antiSlip, label, wireY, WZ } = S;
+for (const x of [PA, PB]) post(x, 0, 1.45);
+// top rail between the posts carries the tubed top wire
+timber(0.7, 0.075, 0.05, { pos: [XM, 0.9225, 0.07] });
+for (const x of [PA, PB]) bolt(x, 0.9225, 0.096, 'z');
+// two cross-bearers bolted to the inside faces of the posts, under the bottom wire, a short post under each end
+for (const x of [PA + 0.075, PB - 0.075]){
+  timber(0.05, 0.1, 0.9, { pos: [x, 0.4, 0] });
+  bolt(x + (x < XM ? -0.026 : 0.026), 0.4, 0, 'x');
+  for (const z of [-0.4, 0.4]) post(x, z, 0.35);
+}
+for (const s of [1, -1]){
+  // inner tread on the bearers, top at 500
+  timber(0.9, 0.05, 0.225, { pos: [XM, 0.475, 0.3 * s] });
+  antiSlip(0.88, 0.2, XM, 0.5, 0.3 * s);
+  for (const x of [PA + 0.075, PB - 0.075]) bolt(x, 0.501, 0.3 * s, 'y');
+  // outer tread on two short posts, top at 250
+  for (const x of [XM - 0.3, XM + 0.3]){ post(x, 0.6 * s, 0.2); bolt(x, 0.251, 0.6 * s, 'y'); }
+  timber(0.9, 0.05, 0.225, { pos: [XM, 0.225, 0.6 * s] });
+  antiSlip(0.88, 0.2, XM, 0.25, 0.6 * s);
+}
+label('Two 100 × 100 posts, 1450 high: hold the tops', PB, 1.45, 0);
+label('Top rail under the tubed top wire (980)', XM, 0.96, 0.1);
+label('Cross-bearer bolted to each post, top at 450', PB - 0.075, 0.45, 0.45);
+label('Inner tread each side, 900 × 225, top at 500', XM, 0.5, -0.3);
+label('Outer tread each side, top at 250', XM, 0.25, -0.62);
+label('All four wires stay, uncut', 1.6, wireY(1.6, 0.64), WZ);
+label('Side A', XM, 0.02, 1.25, 'side');
+label('Side B', XM, 0.02, -1.25, 'side');
+S.start({
+  'Side A': { p: [2.1, 1.45, 2.3], t: [0.5, 0.55, 0] },
+  'Side B': { p: [1.7, 1.45, -2.5], t: [0.5, 0.55, 0] },
+  'Along the fence': { p: [4.3, 1.2, 0.4], t: [0.5, 0.5, 0] },
+  'Wide': { p: [5.5, 3.2, 5.0], t: [0.3, 0.6, 0] },
+});
+</script>
+</body>
+</html>

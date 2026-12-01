@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum Viable Proposition</title>
+<link rel="stylesheet" href="scene.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<a id="site-back" href="/luckhurst-stile/designs/1" style="position:fixed;right:16px;top:16px;z-index:6;background:#fff;color:#1f5c3a;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:8px;text-decoration:none;box-shadow:0 4px 22px rgba(0,0,0,.18);display:none">&larr; Back to the site</a>
+<script>if(window.top===window)document.getElementById("site-back").style.display="block";</script>
+
+<div id="app"></div>
+<div class="panel">
+  <h1>The minimum viable proposition</h1>
+  <p style="margin:2px 0 6px;font-style:italic">Slit 40 mm pipe over the bottom two wires. Minimum engineering, minimum decorum.</p>
+  <p>Drag to look round, scroll or pinch to zoom.</p>
+  <div class="btns" id="views"></div>
+  <div class="btns"><button id="lblBtn" class="on">Labels</button></div>
+  <details>
+    <summary>How it's built</summary>
+    <ul>
+      <li>The simplest option: no stile at all. Slit a length of 40 mm pipe along its length and push it over the bottom two strands. The barbs can be 20 to 25 mm across, so garden hose is too small: use 40 mm waste pipe, flexible ducting or suction hose.</li>
+      <li>About 1.2 m of each, starting at the oak, cable-tied every 300 or so so it can't slide or twist off.</li>
+      <li>The barbs are inside the tube, so a hand, a back or a coat that touches the wire won't catch.</li>
+      <li>Going through is still a duck under or between the bottom wires, but the wire can be held up or pushed down by the tube without gloves.</li>
+      <li>Costs a few pounds and takes ten minutes. Nothing in the ground, nothing on the tree.</li>
+      <li>The two lower wire heights (about 640 and 580) are estimated from the photos.</li>
+    </ul>
+  </details>
+</div>
+<script type="module">
+import { createScene } from './scene.js';
+const S = createScene({
+  tubes: [
+    { h: 0.64, x0: 0.02, x1: 1.22, r: 0.025, color: 0x1c1c1c, slit: false, ties: 5 },
+    { h: 0.58, x0: 0.02, x1: 1.22, r: 0.025, color: 0x1c1c1c, slit: false, ties: 5 },
+  ],
+  patches: [['88,68,46', 0.6, 0.6, 0, 1.2, 1.8]],
+  underStile: (x, z) => x > 0.05 && x < 1.15 && Math.abs(z) < 0.6,
+  fenceGap: [0.0, 1.25],
+});
+const { label, wireY, WZ } = S;
+label('Slit 40 mm pipe over the 640 wire', 0.7, wireY(0.7, 0.64) + 0.02, WZ);
+label('And over the bottom wire (580)', 0.95, wireY(0.95, 0.58) - 0.01, WZ);
+label('Cable ties every 300 or so', 0.3, wireY(0.3, 0.58) - 0.05, WZ);
+label('About 1.2 m from the oak', 1.22, 0.5, WZ);
+label('Top wire 980, left as it is', 1.6, wireY(1.6, 0.98), WZ);
+label('Wire heights estimated from the photos', 2.2, wireY(2.2, 0.83), WZ, 'warn');
+label('Side A', 0.6, 0.02, 1.2, 'side');
+label('Side B', 0.6, 0.02, -1.2, 'side');
+S.start({
+  'Side A': { p: [1.7, 1.05, 1.9], t: [0.55, 0.6, 0] },
+  'Side B': { p: [1.4, 1.05, -2.0], t: [0.55, 0.6, 0] },
+  'Close up': { p: [0.95, 0.78, 0.6], t: [0.55, 0.6, 0.07] },
+  'Wide': { p: [5.5, 3.2, 5.0], t: [0.3, 0.6, 0] },
+});
+</script>
+</body>
+</html>

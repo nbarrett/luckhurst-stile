@@ -10,7 +10,12 @@
 :root[data-theme="dark"]{--panel:rgba(24,28,26,.86);--ink:#e8ece9;--muted:#a9b3ad;--btn:#2a302d;--btnb:#3d4641;--accent:#8fd19b}
 html,body{margin:0;height:100%;overflow:hidden;background:#cfd6d3;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink)}
 #app{position:fixed;inset:0}
-.panel{position:fixed;left:16px;top:16px;max-width:350px;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:12px 14px;box-shadow:0 4px 22px rgba(0,0,0,.18);z-index:5}
+.panel{position:fixed;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:8px 12px;box-shadow:0 4px 22px rgba(0,0,0,.18);z-index:5}
+.panel h1{flex:none}
+.panel .btns{margin-top:0}
+.panel details{position:static}
+.panel details summary{margin-top:0;white-space:nowrap}
+.panel details[open] ul{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;max-height:55vh;overflow:auto;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding:10px 14px 10px 30px;box-shadow:0 4px 22px rgba(0,0,0,.18)}
 h1{font-size:16px;margin:0 0 2px}
 .panel p{margin:3px 0;color:var(--muted);font-size:12.5px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -24,16 +29,21 @@ details li{margin:3px 0}
 .lbl span{padding:3px 7px;border-radius:6px;background:rgba(18,22,20,.8);color:#fff}
 .lbl.warn span{background:rgba(150,72,8,.88)}
 .lbl.side span{background:rgba(255,255,255,.85);color:#111;font-weight:600}
-@media (max-width:640px){.panel{left:8px;right:8px;top:auto;bottom:8px;max-width:none;padding:10px 12px}.lbl{font-size:10.5px}}
+.lbl span{position:relative;z-index:1}
+.lbl b.lead{position:absolute;height:1.5px;background:rgba(255,255,255,.85);box-shadow:0 0 0 .5px rgba(0,0,0,.5);transform-origin:0 50%;pointer-events:none}
+@media (max-width:640px){.panel{gap:6px 10px;padding:8px 10px}.panel p{display:none}.lbl{font-size:10.5px}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 </head>
 <body>
+<a id="site-back" href="/luckhurst-stile/designs/6" style="position:fixed;right:16px;top:16px;z-index:6;background:#fff;color:#1f5c3a;font:700 14px/1 system-ui,sans-serif;padding:10px 14px;border-radius:8px;text-decoration:none;box-shadow:0 4px 22px rgba(0,0,0,.18);display:none">&larr; Back to the site</a>
+<script>if(window.top===window)document.getElementById("site-back").style.display="block";</script>
+
 <div id="app"></div>
 <div class="panel">
-  <h1>Stile by the oak</h1>
+  <h1>Strapped to the oak</h1>
   <p>Drag to look round, scroll or pinch to zoom.</p>
   <div class="btns" id="views"></div>
   <div class="btns"><button id="lblBtn" class="on">Labels</button></div>
@@ -51,6 +61,7 @@ details li{margin:3px 0}
 </div>
 <script type="module">
 import * as THREE from 'three';
+import { declutter } from './declutter.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
@@ -471,11 +482,11 @@ for (const h of WIRES){
 // slit MDPE pipe over the top wire, slit underneath
 {
   const gap = 0.55, len = 0.82;
-  const g = new THREE.CylinderGeometry(0.017, 0.017, len, 32, 1, true, 1.5 * Math.PI + gap / 2, TAU - gap);
+  const g = new THREE.CylinderGeometry(0.025, 0.025, len, 32, 1, true, 1.5 * Math.PI + gap / 2, TAU - gap);
   const pipe = new THREE.Mesh(g, pipeMat); pipe.rotation.z = Math.PI / 2; pipe.position.set(0.46, 0.98, WZ); pipe.castShadow = true; scene.add(pipe);
   for (const x of [0.075, 0.46, 0.845]){
-    const t = new THREE.Mesh(new THREE.TorusGeometry(0.0182, 0.0019, 6, 28), tieMat); t.rotation.y = Math.PI / 2; t.position.set(x, 0.98, WZ); scene.add(t);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.007), tieMat); head.position.set(x, 1.0, WZ); scene.add(head);
+    const t = new THREE.Mesh(new THREE.TorusGeometry(0.0262, 0.0019, 6, 28), tieMat); t.rotation.y = Math.PI / 2; t.position.set(x, 0.98, WZ); scene.add(t);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.007), tieMat); head.position.set(x, 1.008, WZ); scene.add(head);
   }
 }
 
@@ -595,7 +606,7 @@ label('Tie rail bolts the step posts to the tree post', 0.18, 0.49, 0.35);
 label('Tree post, scribed over the root flare', -0.05, 0.8, 0.3);
 label('Ratchet straps right round the trunk', CX + 0.05, 0.7, 0.53);
 label('Under-rail carries the top wire', 0.62, 0.873, 0.08);
-label('Slit blue pipe over the top wire (980)', 0.3, 1.0, WZ);
+label('Slit 40 mm blue pipe over the top wire (980)', 0.3, 1.0, WZ);
 label('Handpost, 1450 high', 0.9, 1.45, -0.045);
 label('Wires at about 830 and 640 (estimated)', 2.2, wireY(2.2, 0.83), WZ, 'warn');
 label('Bottom wire 580', 2.4, wireY(2.4, 0.58), WZ);
@@ -638,6 +649,7 @@ renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
+  if (showLabels) declutter(labels);
 });
 window.__ready = true;
 </script>
