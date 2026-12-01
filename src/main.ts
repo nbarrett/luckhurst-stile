@@ -1,6 +1,6 @@
 import "./styles.css";
 import {asset, designs, parsePath, photos, to, type Route} from "./content.ts";
-import {branches, costings, unitPrices} from "./costs.ts";
+import {costings, unitPrices} from "./costs.ts";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
@@ -178,7 +178,12 @@ const costsView = (): string => `
       <div class="kicker">Costs</div>
       <h1>Costings and recommendation</h1>
       <p class="lede">What each design would cost in materials, bought in standard merchant lengths, and which one to build first.</p>
-      <p class="note"><strong>All prices are estimates.</strong> Homeleigh do not publish prices online; they quote by phone or email. These are typical Kent builders' merchant prices for treated softwood and fixings, including VAT, as of late 2026. Expect the real quote to be within about 15% either way, and check whether delivery is charged.</p>
+      <p class="note"><strong>Where the prices come from.</strong> Timber, postcrete and fixings are Travis Perkins' own retail prices from their website, including VAT, as of December 2026. Round posts, anti-slip mesh, coach bolts, pipe and screws are not listed online, so those are estimates to confirm at the counter. With a trade account the branch price is often lower.</p>
+    </section>
+
+    <section class="tp">
+      <h2>Bought from Travis Perkins</h2>
+      <p>Juliet's late husband was a director of Travis Perkins. We want to recognise that, so every price on this page comes from Travis Perkins and the materials for the stile will be bought from them.</p>
     </section>
 
     <section class="rec">
@@ -186,10 +191,10 @@ const costsView = (): string => `
       <p class="vat">All prices include VAT at 20%.</p>
       <ol>
         <li><b>Now, for about £12:</b> sleeve the top wire with slit 40&nbsp;mm pipe and cable ties (<a href="${to("/designs/1")}">design 1</a>). It takes ten minutes and makes the current crossing safer while the proper stile is built.</li>
-        <li><b>First proper stile: the <a href="${to("/designs/2")}">two-step</a>, about £205.</b> Same climb from both sides (ground, 250, 500), no wires cut, the two upper steps tied together across the fence.</li>
-        <li><b>The cheaper alternative: the <a href="${to("/designs/5")}">crossed diagonal</a>, about £170.</b> The same 250 / 500 climb for £35 less, with one fewer bag of postcrete. The boards are angled, so each step is taken at a slant with only the post tops to hold; a good choice if Juliet is steady on her feet.</li>
-        <li><b>If Juliet wants more to hold on to: the <a href="${to("/designs/3")}">simple stile</a>, about £235.</b> Around £40 more buys tall posts on both sides to grip.</li>
-        <li><b>If the ground is soft by the oak: the <a href="${to("/designs/6")}">strapped stile</a>, about £260.</b> It braces against the trunk with padded ratchet straps, so nothing is screwed or nailed into the tree.</li>
+        <li><b>First proper stile: the <a href="${to("/designs/2")}">two-step</a>, about £227.</b> Same climb from both sides (ground, 250, 500), no wires cut, the two upper steps tied together across the fence.</li>
+        <li><b>The cheaper alternative: the <a href="${to("/designs/5")}">crossed diagonal</a>, about £186.</b> The same 250 / 500 climb for about £40 less, with one fewer bag of postcrete. The boards are angled, so each step is taken at a slant with only the post tops to hold; a good choice if Juliet is steady on her feet.</li>
+        <li><b>If Juliet wants more to hold on to: the <a href="${to("/designs/3")}">simple stile</a>, about £260.</b> Around £33 more buys tall posts on both sides to grip.</li>
+        <li><b>If the ground is soft by the oak: the <a href="${to("/designs/6")}">strapped stile</a>, about £279.</b> It braces against the trunk with padded ratchet straps, so nothing is screwed or nailed into the tree.</li>
       </ol>
       <p>The ladder is the most expensive and the bulkiest; worth it only if the shallower climb matters more than cost.</p>
     </section>
@@ -197,7 +202,7 @@ const costsView = (): string => `
     <section>
       <h2>At a glance</h2>
       <div class="scroll"><table>
-        <thead><tr><th>Design</th><th>What it is</th><th class="num">Postcrete</th><th class="num">Estimate inc VAT</th></tr></thead>
+        <thead><tr><th>Design</th><th>What it is</th><th class="num">Postcrete</th><th class="num">Total inc VAT</th></tr></thead>
         <tbody>${[...costings].sort((a, b) => parseFloat(a.total.slice(1)) - parseFloat(b.total.slice(1))).map(c => `
           <tr><td><a href="${to(`/designs/${c.design}`)}">${esc(c.name)}</a>${c.recommended ? ` <span class="pill">recommended</span>` : c.alternative ? ` <span class="pill">cheaper alternative</span>` : ""}</td><td>${esc(c.what)}</td><td class="num">${c.postcrete}</td><td class="num">${c.estimate}</td></tr>`).join("")}
         </tbody>
@@ -222,19 +227,17 @@ const costsView = (): string => `
     <section>
       <h2>Unit prices used</h2>
       <div class="scroll"><table>
-        <thead><tr><th>Item</th><th class="num">Estimate inc VAT</th></tr></thead>
-        <tbody>${unitPrices.map(([item, price]) => `<tr><td>${esc(item)}</td><td class="num">${price}</td></tr>`).join("")}</tbody>
+        <thead><tr><th>Item</th><th class="num">Price inc VAT</th><th>Source</th></tr></thead>
+        <tbody>${unitPrices.map(([item, price, listed]) => `<tr><td>${esc(item)}</td><td class="num">${price}</td><td>${listed ? "Travis Perkins website" : "Estimate, ask at the branch"}</td></tr>`).join("")}</tbody>
       </table></div>
     </section>
 
     <section>
-      <h2>Getting a Homeleigh quote</h2>
-      <p>Email or phone the two-step list above (or whichever design you pick) and ask for a price including VAT, delivered or for collection, so it compares directly with the figures here. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
-      <div class="contacts">${branches.map(([name, phone]) => `<div><b>${esc(name)}</b><a href="tel:${phone.replace(/\s/g, "")}">${phone}</a></div>`).join("")}</div>
+      <h2>Getting the Travis Perkins quote</h2>
+      <p>Take the two-step list above (or whichever design you pick) to the nearest Travis Perkins branch, or phone it through, and ask for a price including VAT, delivered or for collection. Ask about the items marked as estimates, and whether a trade account would bring the price down. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
       <ul>
-        <li>Orders: <a href="mailto:orders@homeleighgroup.co.uk">orders@homeleighgroup.co.uk</a></li>
-        <li>Sales: <a href="mailto:sales.hts@homeleighgroup.co.uk">sales.hts@homeleighgroup.co.uk</a></li>
-        <li>Open 7.30am to 5.30pm Monday to Friday, 7.30am to 1pm Saturday. <a href="https://homeleighgroup.co.uk/#branches" target="_blank" rel="noopener">Branch details</a></li>
+        <li><a href="https://www.travisperkins.co.uk/branch-locator" target="_blank" rel="noopener">Find the nearest branch</a> (opening hours and phone numbers)</li>
+        <li><a href="https://www.travisperkins.co.uk/" target="_blank" rel="noopener">travisperkins.co.uk</a></li>
       </ul>
     </section>
   </div>`;

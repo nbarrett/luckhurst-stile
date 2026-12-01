@@ -175,6 +175,10 @@ body.fullview-open { overflow: hidden; }
 .costs section > p { max-width: 70ch; color: var(--muted); }
 .costs .note { max-width: 70ch; background: #f4faf6; border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; font-size: .95rem; color: var(--muted); }
 .costs .note strong { color: var(--green-dark); }
+.costs .tp { max-width: 70ch; background: var(--green-dark); color: #fff; border-radius: 8px; padding: 18px 22px; margin: 8px 0 24px; }
+.costs .tp h2 { color: #fff; margin: 0 0 6px; }
+.costs section.tp p, .costs section.tp h2 { color: #fff; }
+.costs .tp p { margin: 0; font-size: 1.05rem; line-height: 1.5; }
 .costs .rec { background: var(--cream); border-left: 4px solid var(--green); padding: 20px; border-radius: 6px; }
 .costs .rec ol { margin: 0 0 .8em; padding-left: 1.2em; display: grid; gap: 8px; }
 .costs .rec p { margin: 0; color: var(--muted); }
