@@ -62,7 +62,7 @@
   <rect x="465.0" y="520.0" width="25.0" height="150.0" class="buried"/>
   <rect x="290.0" y="407.5" width="12.5" height="25.0" class="timber"/>
   <rect x="452.5" y="407.5" width="12.5" height="25.0" class="timber"/>
-  <rect x="290.0" y="280.0" width="175.0" height="18.8" class="timber"/>
+  <rect x="265.0" y="280.0" width="225.0" height="18.8" class="timber"/>
   <rect x="265.0" y="395.0" width="225.0" height="12.5" class="timber"/>
   <rect x="283.8" y="432.5" width="25.0" height="87.5" class="timber"/>
   <rect x="283.8" y="520.0" width="25.0" height="112.5" class="buried"/>
@@ -109,7 +109,7 @@
   <rect x="797.5" y="520.0" width="25.0" height="112.5" class="buried"/>
   <rect x="1097.5" y="470.0" width="25.0" height="50.0" class="timber"/>
   <rect x="1097.5" y="520.0" width="25.0" height="112.5" class="buried"/>
-  <rect x="936.2" y="280.0" width="12.5" height="18.8" class="timber"/>
+  <rect x="935.0" y="280.0" width="12.5" height="18.8" class="timber"/>
   <rect x="856.9" y="395.0" width="56.2" height="12.5" class="timber"/>
   <rect x="781.9" y="457.5" width="56.2" height="12.5" class="timber"/>
   <rect x="1006.9" y="395.0" width="56.2" height="12.5" class="timber"/>
@@ -171,7 +171,7 @@
   <polygon points="465.0,1102.5 465.0,877.5 452.5,877.5 452.5,1102.5" class="timber"/>
   <polygon points="490.0,1093.1 490.0,1036.9 265.0,1036.9 265.0,1093.1" class="timber"/>
   <polygon points="490.0,943.1 490.0,886.9 265.0,886.9 265.0,943.1" class="timber"/>
-  <polygon points="465.0,1013.8 465.0,1001.2 290.0,1001.2 290.0,1013.8" class="timber"/>
+  <polygon points="490.0,1015.0 490.0,1002.5 265.0,1002.5 265.0,1015.0" class="timber"/>
   <polygon points="290.0,1002.5 290.0,977.5 265.0,977.5 265.0,1002.5" class="timber"/>
   <polygon points="490.0,1002.5 490.0,977.5 465.0,977.5 465.0,1002.5" class="timber"/>
   <line x1="282.5" y1="1007.5" x2="472.5" y2="1007.5" class="tube"/>
@@ -190,7 +190,7 @@
   <text x="526.0" y="994.0" class="dt" text-anchor="start">1425</text>
   <text x="700.0" y="728.0" class="h" text-anchor="start">CUT LIST (lengths include the part in the ground)</text>
   <text x="706.0" y="750.0" class="note" text-anchor="start">• 2 × Post 100 × 100 × 2050</text>
-  <text x="706.0" y="768.0" class="note" text-anchor="start">• 700 × 75 × 50</text>
+  <text x="706.0" y="768.0" class="note" text-anchor="start">• 900 × 75 × 50</text>
   <text x="706.0" y="786.0" class="note" text-anchor="start">• 2 × 900 × 100 × 50</text>
   <text x="706.0" y="804.0" class="note" text-anchor="start">• 4 × Post 100 × 100 × 800</text>
   <text x="706.0" y="822.0" class="note" text-anchor="start">• 4 × 900 × 225 × 50</text>
@@ -205,7 +205,9 @@
   <text x="706.0" y="1002.0" class="note" text-anchor="start">   over the top rail in a slit pipe.</text>
   <text x="706.0" y="1022.0" class="note" text-anchor="start">• Inner treads (top 500) sit on bearers bolted to both posts, with a short post under</text>
   <text x="706.0" y="1039.0" class="note" text-anchor="start">   each bearer end. Outer treads (top 250) sit on two short posts each.</text>
-  <text x="706.0" y="1059.0" class="note" text-anchor="start">• Climb: ground to 250, up to 500, over the tubed top wire at 980, then down the same</text>
-  <text x="706.0" y="1076.0" class="note" text-anchor="start">   way.</text>
+  <text x="706.0" y="1059.0" class="note" text-anchor="start">• The top rail is 900 long, bolted across the Side A faces of both posts with one M10 ×</text>
+  <text x="706.0" y="1076.0" class="note" text-anchor="start">   160 at each post.</text>
+  <text x="706.0" y="1096.0" class="note" text-anchor="start">• Climb: ground to 250, up to 500, over the tubed top wire at 980, then down the same</text>
+  <text x="706.0" y="1113.0" class="note" text-anchor="start">   way.</text>
   <text x="1310.0" y="1266.0" class="lab" text-anchor="end">All dimensions in mm. Drawn to scale. Wire heights estimated from photos; check on site.</text>
 </svg>

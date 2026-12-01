@@ -57,7 +57,7 @@
   <rect x="270.2" y="457.5" width="189.7" height="12.5" class="plank"/>
   <rect x="352.5" y="407.5" width="25.0" height="50.0" class="timber"/>
   <rect x="287.3" y="395.0" width="155.5" height="12.5" class="plank"/>
-  <rect x="290.0" y="280.0" width="175.0" height="18.8" class="timber"/>
+  <rect x="265.0" y="280.0" width="225.0" height="18.8" class="timber"/>
   <rect x="314.0" y="407.5" width="25.0" height="112.5" class="round"/>
   <rect x="314.0" y="520.0" width="25.0" height="112.5" class="buried"/>
   <rect x="405.5" y="470.0" width="25.0" height="50.0" class="round"/>
@@ -96,7 +96,7 @@
   <rect x="762.4" y="457.5" width="395.1" height="12.5" class="plank"/>
   <rect x="947.5" y="407.5" width="25.0" height="50.0" class="timber"/>
   <rect x="809.4" y="395.0" width="301.1" height="12.5" class="plank"/>
-  <rect x="936.2" y="280.0" width="12.5" height="18.8" class="timber"/>
+  <rect x="935.0" y="280.0" width="12.5" height="18.8" class="timber"/>
   <rect x="1053.2" y="407.5" width="25.0" height="112.5" class="round"/>
   <rect x="1053.2" y="520.0" width="25.0" height="112.5" class="buried"/>
   <rect x="801.8" y="470.0" width="25.0" height="50.0" class="round"/>
@@ -136,7 +136,7 @@
   <circle cx="403.5" cy="884.3" r="12.5" class="round"/>
   <circle cx="326.5" cy="1095.7" r="12.5" class="round"/>
   <polygon points="442.7,858.7 389.9,839.4 287.3,1121.3 340.1,1140.6" class="plank"/>
-  <polygon points="465.0,1013.8 465.0,1001.2 290.0,1001.2 290.0,1013.8" class="timber"/>
+  <polygon points="490.0,1015.0 490.0,1002.5 265.0,1002.5 265.0,1015.0" class="timber"/>
   <polygon points="290.0,1002.5 290.0,977.5 265.0,977.5 265.0,1002.5" class="timber"/>
   <polygon points="490.0,1002.5 490.0,977.5 465.0,977.5 465.0,1002.5" class="timber"/>
   <line x1="282.5" y1="1007.5" x2="472.5" y2="1007.5" class="tube"/>
@@ -154,14 +154,14 @@
   <text x="424.3" y="851.0" class="lab" text-anchor="start">on a 100 × 100 block at the crossing</text>
   <text x="700.0" y="728.0" class="h" text-anchor="start">CUT LIST (lengths include the part in the ground)</text>
   <text x="706.0" y="750.0" class="note" text-anchor="start">• 2 × Post 100 × 100 × 2050</text>
-  <text x="706.0" y="768.0" class="note" text-anchor="start">• 700 × 75 × 50</text>
+  <text x="706.0" y="768.0" class="note" text-anchor="start">• 900 × 75 × 50</text>
   <text x="706.0" y="786.0" class="note" text-anchor="start">• 1600 × 225 × 50</text>
   <text x="706.0" y="804.0" class="note" text-anchor="start">• 2 × Round post Ø100 × 650</text>
   <text x="706.0" y="822.0" class="note" text-anchor="start">• Post 100 × 100 × 200</text>
   <text x="706.0" y="840.0" class="note" text-anchor="start">• 1200 × 225 × 50</text>
   <text x="706.0" y="858.0" class="note" text-anchor="start">• 2 × Round post Ø100 × 900</text>
   <text x="706.0" y="876.0" class="note" text-anchor="start">• Slit 40 bore blue pipe about 800 over the top wire</text>
-  <text x="706.0" y="894.0" class="note" text-anchor="start">• Coach screws for the block and board ends</text>
+  <text x="706.0" y="894.0" class="note" text-anchor="start">• Coach screws for the block, the board ends and the top rail (one into each post)</text>
   <text x="700.0" y="926.0" class="h" text-anchor="start">NOTES</text>
   <text x="706.0" y="948.0" class="note" text-anchor="start">• Crossing point on a centre line 500 from the tree face; every post clears the trunk.</text>
   <text x="706.0" y="968.0" class="note" text-anchor="start">• The low board (1600) runs out towards Side A, the high board (1200) towards Side B, so</text>

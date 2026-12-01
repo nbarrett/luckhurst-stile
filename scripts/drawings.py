@@ -501,7 +501,7 @@ def ladder():
     PA, PB = 0.15, 0.95
     XM = (PA + PB) / 2
     parts = [post(PA, 0, 1.45), post(PB, 0, 1.45),
-             timber(0.7, 0.075, 0.05, (XM, 0.9225, 0.07))]
+             timber(0.9, 0.075, 0.05, (XM, 0.9225, 0.075))]
     for x in (PA + 0.075, PB - 0.075):
         parts += [timber(0.05, 0.1, 0.9, (x, 0.4, 0)), post(x, 0.4, 0.35), post(x, -0.4, 0.35)]
     for s in (1, -1):
@@ -527,6 +527,7 @@ def ladder():
                 notes=["Centre line about 550 from the tree face: a post any nearer would sit on the root flare.",
                        "All four wires stay. The bearers pass under the bottom wire (580); the top wire runs over the top rail in a slit pipe.",
                        "Inner treads (top 500) sit on bearers bolted to both posts, with a short post under each bearer end. Outer treads (top 250) sit on two short posts each.",
+                       "The top rail is 900 long, bolted across the Side A faces of both posts with one M10 × 160 at each post.",
                        "Climb: ground to 250, up to 500, over the tubed top wire at 980, then down the same way."])
 
 
@@ -538,7 +539,7 @@ def diagonal():
     hi = lambda d: (XM + d * SN, -d * CS)
     ROT_LO, ROT_HI = -(math.pi / 2 - TH), math.pi / 2 - TH
     parts = [post(PA, 0, 1.45), post(PB, 0, 1.45),
-             timber(0.7, 0.075, 0.05, ((PA + PB) / 2, 0.9225, 0.07)),
+             timber(0.9, 0.075, 0.05, ((PA + PB) / 2, 0.9225, 0.075)),
              timber(1.6, 0.05, 0.225, (XM, 0.225, 0), ROT_LO, "plank")]
     for d in (0.62, -0.62):
         x, z = lo(d)
@@ -566,7 +567,7 @@ def diagonal():
     return dict(slug="diagonal", title="Crossed boards at 20°",
                 sub="Two boards crossing under the bottom wire, each 20° off square to the fence: low board at 250, high board at 500. Every wire stays.",
                 parts=parts, tubes=tubes, front_extra=fe, side_extra=se, plan_extra=pe,
-                extra_cut=["Slit 40 bore blue pipe about 800 over the top wire", "Coach screws for the block and board ends"],
+                extra_cut=["Slit 40 bore blue pipe about 800 over the top wire", "Coach screws for the block, the board ends and the top rail (one into each post)"],
                 notes=["Crossing point on a centre line 500 from the tree face; every post clears the trunk.",
                        "The low board (1600) runs out towards Side A, the high board (1200) towards Side B, so each side climbs onto a low then a high board.",
                        "The high board sits on a 100 × 100 block at the crossing and on two round posts at its ends.",

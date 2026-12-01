@@ -23,7 +23,7 @@
     <summary>How it's built</summary>
     <ul>
       <li>A step-ladder stile. Two 100 × 100 posts in the fence line, 800 apart, 1450 above ground and 300 into it in postcrete. The post tops are the handholds.</li>
-      <li>No wire is cut. The top wire stays at 980 and runs over a top rail between the posts inside a slit 40 mm blue pipe. The three lower wires carry on past the posts untouched.</li>
+      <li>No wire is cut. The top wire stays at 980 and runs over a top rail, bolted across both posts, inside a slit 40 mm blue pipe. The three lower wires carry on past the posts untouched.</li>
       <li>Two cross-bearers, 100 × 50, bolted to the inside faces of the posts and running across the fence under the bottom wire, top at 450. A short 100 × 100 post under each end.</li>
       <li>Two treads each side, parallel to the fence, 900 × 225. The inner one sits on the bearers, top at 500. The outer one is lower, top at 250, on two short posts.</li>
       <li>Rises are ground → 250 → 500, then about 480 over the tubed top wire. Same from both sides.</li>
@@ -46,13 +46,15 @@ const S = createScene({
 });
 const { timber, post, bolt, antiSlip, label, wireY, WZ } = S;
 for (const x of [PA, PB]) post(x, 0, 1.45);
-// top rail between the posts carries the tubed top wire
-timber(0.7, 0.075, 0.05, { pos: [XM, 0.9225, 0.07] });
-for (const x of [PA, PB]) bolt(x, 0.9225, 0.096, 'z');
+// top rail bolted across the Side A faces of the posts carries the tubed top wire
+timber(0.9, 0.075, 0.05, { pos: [XM, 0.9225, 0.075] });
+for (const x of [PA, PB]){ bolt(x, 0.9225, 0.101, 'z', 1); bolt(x, 0.9225, -0.051, 'z', -1); }
 // two cross-bearers bolted to the inside faces of the posts, under the bottom wire, a short post under each end
 for (const x of [PA + 0.075, PB - 0.075]){
   timber(0.05, 0.1, 0.9, { pos: [x, 0.4, 0] });
-  bolt(x + (x < XM ? -0.026 : 0.026), 0.4, 0, 'x');
+  // M10 through post and bearer: head on the outer face of the post, nut on the inner face of the bearer
+  bolt(x < XM ? PA - 0.051 : PB + 0.051, 0.4, 0, 'x', x < XM ? -1 : 1);
+  bolt(x < XM ? x + 0.026 : x - 0.026, 0.4, 0, 'x', x < XM ? 1 : -1);
   for (const z of [-0.4, 0.4]) post(x, z, 0.35);
 }
 for (const s of [1, -1]){

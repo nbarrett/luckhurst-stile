@@ -66,7 +66,7 @@ export const costings: Costing[] = [
       ["Pipe and cable ties", 1, "£12"],
       ["Screws and nails", 1, "£8"]
     ],
-    cuts: "2 × posts 2050; 4 × 100 × 100 × 800; 4 × 100 × 100 × 650; 4 × treads 900 × 225; 700 × 75 × 50; 2 × 900 × 100 × 50."
+    cuts: "2 × posts 2050; 4 × 100 × 100 × 800; 4 × 100 × 100 × 650; 4 × treads 900 × 225; top rail 900 × 75 × 50; 2 × 900 × 100 × 50."
   },
   {
     name: "Diagonal", design: 5, what: "Angled boards on round posts", postcrete: "6 bags", estimate: "£170", total: "£168.50",
@@ -81,7 +81,7 @@ export const costings: Costing[] = [
       ["Pipe and cable ties", 1, "£12"],
       ["Screws and nails", 1, "£8"]
     ],
-    cuts: "2 × posts 2050; 700 × 75 × 50; boards 1600 and 1200 × 225; 2 × round 650; 2 × round 900; 200 block from the post offcut."
+    cuts: "2 × posts 2050; top rail 900 × 75 × 50; boards 1600 and 1200 × 225; 2 × round 650; 2 × round 900; 200 block from the post offcut."
   },
   {
     name: "Strapped", design: 6, what: "Braced to the oak with straps", postcrete: "7 bags", estimate: "£260", total: "£260.50",

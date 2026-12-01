@@ -29,7 +29,7 @@
       <li>Each board sits on a Ø100 round post at each end (300 in the ground), screwed down. Where the boards cross, one 100 × 100 block 200 tall sits between them, screwed through both. That locks the two boards into a rigid X on four feet, with nothing bolted to the fence posts.</li>
       <li>No wire is cut. The top wire stays at 980 and runs over a top rail inside a slit 40 mm blue pipe; the three lower wires carry on past the posts and the boards pass under them.</li>
       <li>Why it works: the feet move forward and sideways as well as up, so it's never a ladder climb, and both boards give long treads to stand on while you swap feet. Each board spans less than a metre between supports, so 50 thick timber hardly flexes under an adult.</li>
-      <li>Parts list: 2 fence posts, 4 round posts, 2 boards, 1 block, 1 top rail, a length of pipe and a box of screws. Six holes, no bolts.</li>
+      <li>Parts list: 2 fence posts, 4 round posts, 2 boards, 1 block, 1 top rail with a coach screw into each post, a length of pipe and a box of screws. Six holes, no bolts.</li>
       <li>The two middle wire heights are estimated from the photos.</li>
     </ul>
   </details>
@@ -53,10 +53,11 @@ const S = createScene({
   fenceGap: [0.05, 1.05],
   treadLeaves: [[4, ...[lo(0.5)[0], 0.25, lo(0.5)[1]], 0.2, 0.2], [4, hi(-0.35)[0], 0.5, hi(-0.35)[1], 0.2, 0.2]],
 });
-const { timber, post, roundPost, antiSlip, label, wireY, WZ, inTrunk } = S;
+const { timber, post, roundPost, bolt, antiSlip, label, wireY, WZ, inTrunk } = S;
 for (const x of [PA, PB]) post(x, 0, 1.45);
-// top rail carries the top wire
-timber(0.7, 0.075, 0.05, { pos: [(PA + PB) / 2, 0.9225, 0.07] });
+// top rail across the Side A faces of the posts carries the top wire, a coach screw into each post
+timber(0.9, 0.075, 0.05, { pos: [(PA + PB) / 2, 0.9225, 0.075] });
+for (const x of [PA, PB]) bolt(x, 0.9225, 0.101, 'z', 1);
 // low board, top at 250
 timber(1.6, 0.05, 0.225, { pos: [XM, 0.225, 0], rotY: ROT_LO });
 antiSlip(1.56, 0.2, XM, 0.25, 0, ROT_LO);
