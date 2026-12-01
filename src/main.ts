@@ -1,5 +1,6 @@
 import "./styles.css";
 import {asset, designs, parsePath, photos, to, type Route} from "./content.ts";
+import {branches, costings, unitPrices} from "./costs.ts";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
@@ -25,6 +26,7 @@ const chrome = (route: Route, body: string): string => `
         ${navLink(to("/"), "Overview", route.kind === "home")}
         ${navLink(to("/designs/1"), "Designs", route.kind === "design")}
         ${navLink(to("/photos/1"), "Site photos", route.kind === "photos")}
+        ${navLink(to("/costs"), "Costings", route.kind === "costs")}
         <a class="nav-github" href="${REPO_URL}" target="_blank" rel="noopener" title="Source on GitHub">${githubMark(18)}<span>GitHub</span></a>
       </nav>
     </div>
@@ -55,6 +57,12 @@ const homeView = (): string => `
         <h2>Site photos</h2>
         <p>Three photos of the fence where it meets the oak.</p>
         <span class="card-go">View photos</span>
+      </a>
+      <a class="card" href="${to("/costs")}">
+        <div class="kicker">Costs</div>
+        <h2>Costings and recommendation</h2>
+        <p>What each design costs in materials, which one to build first, and how to get a quote.</p>
+        <span class="card-go">View costings</span>
       </a>
     </div>
   </div>`;
@@ -164,6 +172,71 @@ const photosView = (index: number): string => {
   </div>`;
 };
 
+const costsView = (): string => `
+  <div class="wrap costs">
+    <section class="hero">
+      <div class="kicker">Costs</div>
+      <h1>Costings and recommendation</h1>
+      <p class="lede">What each design would cost in materials, bought in standard merchant lengths, and which one to build first.</p>
+      <p class="note"><strong>All prices are estimates.</strong> Homeleigh do not publish prices online; they quote by phone or email. These are typical Kent builders' merchant prices for treated softwood and fixings, including VAT, as of late 2026. Expect the real quote to be within about 15% either way, and check whether delivery is charged.</p>
+    </section>
+
+    <section class="rec">
+      <h2>Recommended approach</h2>
+      <ol>
+        <li><b>Now, for about £12:</b> sleeve the top wire with slit 40&nbsp;mm pipe and cable ties (<a href="${to("/designs/1")}">design 1</a>). It takes ten minutes and makes the current crossing safer while the proper stile is built.</li>
+        <li><b>First proper stile: the <a href="${to("/designs/2")}">two-step</a>, about £190.</b> Same climb from both sides (ground, 250, 500), no wires cut, and the cheapest of the full stiles apart from the diagonal.</li>
+        <li><b>If Juliet wants more to hold on to: the <a href="${to("/designs/3")}">simple stile</a>, about £230.</b> Around £40 more buys tall posts on both sides to grip.</li>
+        <li><b>If the ground is soft by the oak: the <a href="${to("/designs/6")}">strapped stile</a>, about £260.</b> It braces against the trunk with padded ratchet straps, so nothing is screwed or nailed into the tree.</li>
+      </ol>
+      <p>The ladder is the most expensive and the bulkiest; worth it only if the shallower climb matters more than cost.</p>
+    </section>
+
+    <section>
+      <h2>At a glance</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Design</th><th>What it is</th><th class="num">Postcrete</th><th class="num">Estimate</th></tr></thead>
+        <tbody>${[...costings].sort((a, b) => parseFloat(a.total.slice(1)) - parseFloat(b.total.slice(1))).map(c => `
+          <tr><td><a href="${to(`/designs/${c.design}`)}">${esc(c.name)}</a>${c.recommended ? ` <span class="pill">recommended</span>` : ""}</td><td>${esc(c.what)}</td><td class="num">${c.postcrete}</td><td class="num">${c.estimate}</td></tr>`).join("")}
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Buy list per design</h2>
+      <p>Timber is listed in the stock lengths to order; the cut sizes from the drawings come out of these with offcuts to spare. 100 × 100 posts are treated (UC4, ground contact).</p>
+      <div class="buy-lists">${costings.map(c => `
+        <article class="buy">
+          <header><h3><a href="${to(`/designs/${c.design}`)}">${esc(c.name)}</a></h3><span class="price">${c.estimate}</span></header>
+          <div class="scroll"><table><tbody>
+            ${c.lines.map(([item, qty, price]) => `<tr><td>${esc(item)}</td><td class="num">${qty}</td><td class="num">${price}</td></tr>`).join("")}
+            <tr class="total"><td>Total</td><td></td><td class="num">${c.total}</td></tr>
+          </tbody></table></div>
+          <p class="cut">Cuts: ${esc(c.cuts)}</p>
+        </article>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <h2>Unit prices used</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Item</th><th class="num">Estimate inc VAT</th></tr></thead>
+        <tbody>${unitPrices.map(([item, price]) => `<tr><td>${esc(item)}</td><td class="num">${price}</td></tr>`).join("")}</tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Getting a Homeleigh quote</h2>
+      <p>Email or phone the two-step list above (or whichever design you pick) and ask for a price delivered or for collection. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
+      <div class="contacts">${branches.map(([name, phone]) => `<div><b>${esc(name)}</b><a href="tel:${phone.replace(/\s/g, "")}">${phone}</a></div>`).join("")}</div>
+      <ul>
+        <li>Orders: <a href="mailto:orders@homeleighgroup.co.uk">orders@homeleighgroup.co.uk</a></li>
+        <li>Sales: <a href="mailto:sales.hts@homeleighgroup.co.uk">sales.hts@homeleighgroup.co.uk</a></li>
+        <li>Open 7.30am to 5.30pm Monday to Friday, 7.30am to 1pm Saturday. <a href="https://homeleighgroup.co.uk/#branches" target="_blank" rel="noopener">Branch details</a></li>
+      </ul>
+    </section>
+  </div>`;
+
 const missingView = (): string => `
   <div class="wrap"><section class="hero"><h1>Page not found</h1><p class="lede"><a href="${to("/")}">Back to the overview</a></p></section></div>`;
 
@@ -172,6 +245,7 @@ const render = (route: Route): string => {
     case "home": return chrome(route, homeView());
     case "design": return chrome(route, designView(route.index));
     case "photos": return chrome(route, photosView(route.index));
+    case "costs": return chrome(route, costsView());
     case "missing": return chrome(route, missingView());
   }
 };
@@ -249,7 +323,8 @@ const paint = (): void => {
   const route = parsePath(location.pathname);
   app.innerHTML = render(route);
   const title = route.kind === "design" ? designs[route.index].title
-    : route.kind === "photos" ? `Site photo ${route.index + 1}` : "";
+    : route.kind === "photos" ? `Site photo ${route.index + 1}`
+    : route.kind === "costs" ? "Costings" : "";
   document.title = title ? `${title} · A stile for Juliet` : "A stile for Juliet";
   if (route.kind === "photos") wireCarousel(route.index);
 };

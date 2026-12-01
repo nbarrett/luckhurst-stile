@@ -247,6 +247,7 @@ export type Route =
   | {kind: "home"}
   | {kind: "design"; index: number}
   | {kind: "photos"; index: number}
+  | {kind: "costs"}
   | {kind: "missing"};
 
 const base = import.meta.env.BASE_URL;
@@ -258,6 +259,7 @@ export const parsePath = (pathname: string): Route => {
   const trimmed = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\//, "");
   const parts = trimmed.split("/").filter(Boolean);
   if (parts.length === 0) return {kind: "home"};
+  if (parts[0] === "costs" && parts.length === 1) return {kind: "costs"};
   const n = parts[1] ? Number(parts[1]) : 1;
   if (parts[0] === "designs" && Number.isInteger(n) && n >= 1 && n <= designs.length) return {kind: "design", index: n - 1};
   if (parts[0] === "photos" && Number.isInteger(n) && n >= 1 && n <= photos.length) return {kind: "photos", index: n - 1};
