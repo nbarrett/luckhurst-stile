@@ -22,19 +22,20 @@ export const costings: Costing[] = [
     cuts: "2 × 1300 slit pipe, 10 ties."
   },
   {
-    name: "Two-step", design: 2, what: "Low plank across, step each side", postcrete: "7 bags", estimate: "£190", total: "£191.50", recommended: true,
+    name: "Two-step", design: 2, what: "Low plank across, step each side", postcrete: "7 bags", estimate: "£205", total: "£205.50", recommended: true,
     lines: [
       ["225 × 47 board, 3.0 m", 1, "£21"],
       ["Round post Ø100, 1.8 m", 1, "£8"],
       ["100 × 100 post, 2.4 m", 3, "£48"],
       ["75 × 47, 2.4 m", 1, "£5.50"],
-      ["M10 × 120 coach bolts, nuts, washers", 10, "£18"],
+      ["100 × 47, 2.4 m (tie rails)", 1, "£7"],
+      ["M10 coach bolts, 120 and 160, nuts, washers", 14, "£25"],
       ["Anti-slip mesh, 3 treads", 1, "£15"],
       ["Postcrete", 7, "£56"],
       ["Pipe and cable ties", 1, "£12"],
       ["Screws and nails", 1, "£8"]
     ],
-    cuts: "plank 1500 × 225 × 50; 2 × round 650; 4 × 100 × 100 × 900; handpost 100 × 100 × 2000; 2 × treads 600 × 200; 2 × bearers 500 × 75 × 50."
+    cuts: "plank 1500 × 225 × 50; 2 × round 650; 4 × 100 × 100 × 900; handpost 100 × 100 × 2000; 2 × treads 600 × 200; 2 × bearers 500 × 75 × 50; 2 × tie rails 700 × 100 × 50."
   },
   {
     name: "Simple", design: 3, what: "Two-step plus tall grab posts", postcrete: "8 bags", estimate: "£230", total: "£230.50",

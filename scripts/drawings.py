@@ -431,29 +431,34 @@ def two_step():
         parts += [post(XC - 0.2, z, 0.45), post(XC + 0.2, z, 0.45),
                   timber(0.5, 0.075, 0.05, (XC, 0.4125, z - 0.075 * s)),
                   timber(0.6, 0.05, 0.2, (XC, 0.475, z))]
+    # tie rails across the fence on the outer faces of the step posts bind the two upper steps together
+    for dx in (-0.275, 0.275):
+        parts.append(timber(0.05, 0.1, 0.7, (XC + dx, 0.33, 0)))
     parts.append(post(0.95, 0, 1.4))
     tubes = [dict(h=0.98, x0=0.08, x1=0.88)]
     fe = (cl_front(XC) + tread_vdims_front(fx(1.3), [0.25, 0.5], fx(1.0))
           + vdim(fy(0), fy(1.4), fx(1.12), "1400", ext_from=(fx(1.0), fx(1.0)))
           + hdim(fx(0.2), fx(0.8), fy(0.56), "600 tread", ext_from=(fy(0.5), fy(0.5)))
           + text(fx(0.95), fy(1.42) - 4, "handpost", "lab", "middle"))
-    se = (hdim(sx(0.75), sx(-0.75), fy(0.31), "1500 lower step", ext_from=(fy(0.25), fy(0.25)))
+    se = (hdim(sx(0.75), sx(-0.75), fy(0.12), "1500 lower step", ext_from=(fy(0.2), fy(0.2)))
           + hdim(sx(0.37), sx(0.17), fy(0.56), "200", ext_from=(fy(0.5), fy(0.5)))
           + vdim(fy(0), fy(0.25), sx(-0.9), "250", ext_from=(sx(-0.75), sx(-0.75)))
           + vdim(fy(0.25), fy(0.5), sx(-0.9), "250", ext_from=(sx(-0.37), sx(-0.37)))
           + vdim(fy(0.5), fy(0.98), sx(-0.9), "480 to top wire", ext_from=(sx(-0.37), sx(WZ)))
-          + text(sx(0.27), fy(0.66), "upper step", "lab", "middle") + text(sx(-0.27), fy(0.66), "upper step", "lab", "middle"))
+          + text(sx(0.27), fy(0.66), "upper step", "lab", "middle") + text(sx(-0.27), fy(0.66), "upper step", "lab", "middle")
+          + text(sx(-0.55), fy(0.33) + 4, "tie rail", "lab", "middle"))
     pe = (cl_plan(XC)
           + hdim(fx(0.2), fx(0.8), py(0.5), "600", below=True)
           + vdim(py(-0.75), py(0.75), fx(1.12), "1500", ext_from=(fx(0.62), fx(0.62))))
     return dict(slug="two-step", title="Two-step stile, crossing at 90° to the wire",
                 sub="Lower step: one plank under the bottom wire. Upper steps either side, below the wires. Every wire stays; the top one in a slit pipe.",
                 parts=parts, tubes=tubes, front_extra=fe, side_extra=se, plan_extra=pe,
-                extra_cut=["Slit 40 bore blue pipe about 800 over the top wire", "Coach bolts M10 × 120 for the step rails",
+                extra_cut=["Slit 40 bore blue pipe about 800 over the top wire", "Coach bolts M10 × 120 for the bearers, M10 × 160 for the tie rails",
                            "Anti-slip mesh on all three treads"],
                 notes=["Step centre line 500 from the tree face, so the posts clear the root flare.",
                        "Rises: ground to 250, 250 to 500, then about 480 over the tubed top wire. The same from both sides.",
                        "The lower step plank passes under the bottom wire (580) with 330 clear; no wire is cut.",
+                       "Two tie rails 700 × 100 × 50 run across the fence under the bottom wire, one on each outer face of the step posts, bolted to all four posts. They bind the two upper steps together so neither can rock or fall over.",
                        "Handpost 1400 high on the field side of the step, set 600 into the ground."])
 
 

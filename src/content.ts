@@ -71,7 +71,8 @@ export const designs: Design[] = [
         heading: "Upper steps",
         items: [
           "One each side, 600 wide × 200 deep, top at 500, below the wires.",
-          "Each on two 100 × 100 posts either side of the plank."
+          "Each on two 100 × 100 posts either side of the plank.",
+          "Two tie rails 700 × 100 × 50 run across the fence under the bottom wire, bolted to all four step posts, so the two upper steps hold each other up."
         ]
       },
       {

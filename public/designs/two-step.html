@@ -25,6 +25,7 @@
       <li>Lower step: one plank 1500 × 225 × 50 at 90° to the wire, top at 250. It passes under the bottom strand with 330 clear.</li>
       <li>A Ø100 (4") round post under each end of the plank, 300 into the ground in postcrete.</li>
       <li>Upper steps: one each side, 600 wide × 200 deep, top at 500, resting on the tops of two 100 × 100 posts either side of the plank, with a bearer bolted flush to the posts underneath.</li>
+      <li>Two tie rails 700 × 100 × 50 run across the fence under the bottom wire, one on each outer face of the step posts, bolted to all four. They bind the two upper steps together so neither can rock or fall over.</li>
       <li>Rises are ground → 250 → 500, then about 480 to step over the tubed top wire. Same climb from both sides.</li>
       <li>Handpost in the fence line, 1400 high, with the oak as a second handhold.</li>
       <li>All the wires stay. The top wire gets a slit 40 mm blue pipe, cable-tied at each end.</li>
@@ -59,12 +60,18 @@ for (const s of [1, -1]){
   antiSlip(0.58, 0.18, XC, 0.5, z);
   for (const dx of [-0.2, 0.2]) bolt(XC + dx, 0.501, z, 'y');
 }
+// tie rails across the fence bind the two upper steps together
+for (const dx of [-0.275, 0.275]){
+  timber(0.05, 0.1, 0.7, { pos: [XC + dx, 0.33, 0] });
+  for (const z of [-0.27, 0.27]) bolt(XC + dx * 1.1, 0.33, z, 'x', Math.sign(dx));
+}
 // handpost in the fence line
 post(0.95, 0, 1.4);
 label('Lower step: one plank 1500 × 225 × 50, top at 250', XC, 0.25, 0.68);
 label('Ø100 round post under each end', XC, 0.12, -0.65);
 label('Upper step each side: 600 × 200, top at 500', XC + 0.3, 0.5, 0.27);
 label('Each on two 100 × 100 posts', XC - 0.2, 0.3, -0.27);
+label('Tie rail each side binds the two steps together', XC - 0.3, 0.38, 0);
 label('Handpost 1400 high', 0.95, 1.4, 0);
 label('Slit 40 mm blue pipe over the top wire (980)', 0.3, 1.0, WZ);
 label('All the wires stay; 330 clear under the bottom one', 1.4, wireY(1.4, 0.58), WZ);
