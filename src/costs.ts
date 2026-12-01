@@ -8,6 +8,7 @@ export type Costing = {
   estimate: string;
   total: string;
   recommended?: boolean;
+  alternative?: boolean;
   lines: Line[];
   cuts: string;
 };
@@ -69,7 +70,7 @@ export const costings: Costing[] = [
     cuts: "2 × posts 2050; 4 × 100 × 100 × 800; 4 × 100 × 100 × 650; 4 × treads 900 × 225; top rail 900 × 75 × 50; 2 × 900 × 100 × 50."
   },
   {
-    name: "Diagonal", design: 5, what: "Angled boards on round posts", postcrete: "6 bags", estimate: "£170", total: "£168.50",
+    name: "Diagonal", design: 5, what: "Angled boards on round posts", postcrete: "6 bags", estimate: "£170", total: "£168.50", alternative: true,
     lines: [
       ["100 × 100 post, 2.4 m", 2, "£32"],
       ["225 × 47 board, 3.6 m", 1, "£25"],
