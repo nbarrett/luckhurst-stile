@@ -183,7 +183,8 @@ const costsView = (): string => `
 
     <section class="tp">
       <h2>Bought from Travis Perkins</h2>
-      <p>Juliet's late husband was a director of Travis Perkins. We want to recognise that, so every price on this page comes from Travis Perkins and the materials for the stile will be bought from them.</p>
+      <p>Juliet's late husband, Jim, was a director of Travis Perkins. We want to recognise that, so every price on this page comes from Travis Perkins and the materials for the stile will be bought from them.</p>
+      <p>Juliet may be able to get a discount through Jim's connection with the company, so treat these prices as the most it should cost.</p>
     </section>
 
     <section class="rec">
@@ -234,7 +235,7 @@ const costsView = (): string => `
 
     <section>
       <h2>Getting the Travis Perkins quote</h2>
-      <p>Take the two-step list above (or whichever design you pick) to the nearest Travis Perkins branch, or phone it through, and ask for a price including VAT, delivered or for collection. Ask about the items marked as estimates, and whether a trade account would bring the price down. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
+      <p>Take the two-step list above (or whichever design you pick) to the nearest Travis Perkins branch, or phone it through, and ask for a price including VAT, delivered or for collection. Ask about the items marked as estimates, and mention Jim: Juliet may get a discount. Straps and rubber pads are not a timber merchant item; get those from Toolstation or Halfords.</p>
       <ul>
         <li><a href="https://www.travisperkins.co.uk/branch-locator" target="_blank" rel="noopener">Find the nearest branch</a> (opening hours and phone numbers)</li>
         <li><a href="https://www.travisperkins.co.uk/" target="_blank" rel="noopener">travisperkins.co.uk</a></li>
