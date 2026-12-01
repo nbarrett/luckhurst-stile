@@ -8,6 +8,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "designs" / "drawings"
 CX = -0.55
+CZ = -0.40   # the oak sits on Side B: the wires run hard against its back edge
 WZ = 0.07
 WIRES = [0.98, 0.83, 0.64, 0.58]
 K = 250  # px per metre (1:4 of the 0.25 px/mm scale)
@@ -35,9 +36,22 @@ def trunk_base(th, y):
 
 
 def trunk_extent(y):
-    pts = [(CX + trunk_base(t, y) * math.cos(t), trunk_base(t, y) * math.sin(t))
+    pts = [(CX + trunk_base(t, y) * math.cos(t), CZ + trunk_base(t, y) * math.sin(t))
            for t in (i / 180 * math.pi for i in range(360))]
     return max(p[0] for p in pts), min(p[0] for p in pts), max(p[1] for p in pts), min(p[1] for p in pts)
+
+
+def hull(pts):
+    pts = sorted(set(pts))
+    def cross(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
 
 
 def f(v): return f"{v:.1f}"
@@ -179,7 +193,8 @@ def front_view(d):
     s += '  <polygon points="' + " ".join(f"{f(a)},{f(b)}" for a, b in pts) + '" class="trunk"/>\n'
     s += text(fx(-0.55), fy(1.15), "OAK", "side", "middle")
     for st in d.get("straps", []):
-        s += rect(fx(FX0), fy(st + 0.025), fx(trunk_extent(st)[0] + 0.01), fy(st - 0.025), "strap")
+        xr = max([trunk_extent(st)[0]] + [x + 0.05 for x, _ in d.get("strap_posts", [])])
+        s += rect(fx(FX0), fy(st + 0.025), fx(xr + 0.01), fy(st - 0.025), "strap")
     s += wires_front(d)
     for p in sorted(d["parts"], key=lambda p: p.z if isinstance(p, Cyl) else p.c[2]):
         s += part_elev(p, "front")
@@ -193,7 +208,7 @@ def wires_front(d):
     s = ""
     cut = d.get("cut", lambda h: None)
     for h in WIRES:
-        x0 = fx(trunk_extent(h)[0])
+        x0 = fx(FX0)
         span = cut(h)
         if span:
             s += line(x0, fy(h), fx(span[0]), fy(h), "wire")
@@ -267,22 +282,25 @@ def plan_view(d):
         for i in range(181):
             t = i / 90 * math.pi
             r = trunk_base(t, y)
-            x, z = CX + r * math.cos(t), r * math.sin(t)
+            x, z = CX + r * math.cos(t), CZ + r * math.sin(t)
             pts.append((fx(max(x, FX0)), py(z)))
         s += '  <polygon points="' + " ".join(f"{f(a)},{f(b)}" for a, b in pts) + f'" class="{cls}"/>\n'
-    s += text(fx(-0.55), py(0) + 4, "OAK", "side", "middle")
-    s += text(fx(-0.55), py(0) + 20, "(dashed: root flare)", "lab", "middle")
-    for st in d.get("straps", [])[:1]:
-        pts = []
-        for i in range(181):
+    s += text(fx(-0.55), py(CZ) + 4, "OAK", "side", "middle")
+    s += text(fx(-0.55), py(CZ) + 20, "(dashed: root flare)", "lab", "middle")
+    for st in d.get("straps", [])[1:2]:
+        raw = []
+        for i in range(180):
             t = i / 90 * math.pi
             r = trunk_base(t, st) + 0.01
-            pts.append((fx(max(CX + r * math.cos(t), FX0)), py(r * math.sin(t))))
+            raw.append((CX + r * math.cos(t), CZ + r * math.sin(t)))
+        for x, z in d.get("strap_posts", []):
+            raw += [(x + a * 0.06, z + b * 0.06) for a in (-1, 1) for b in (-1, 1)]
+        pts = [(fx(max(x, FX0)), py(z)) for x, z in hull(raw)]
         s += '  <polygon points="' + " ".join(f"{f(a)},{f(b)}" for a, b in pts) + '" class="strap-line"/>\n'
     # fence line
     cut = d.get("cut", lambda h: None)
     span = cut(0.58)
-    x0 = fx(trunk_extent(0.6)[0])
+    x0 = fx(FX0)
     if span and cut(0.98):
         s += line(x0, py(WZ), fx(span[0]), py(WZ), "wire") + line(fx(span[0]), py(WZ), fx(span[1]), py(WZ), "cutwire") + line(fx(span[1]), py(WZ), fx(FX1), py(WZ), "wire")
     else:
@@ -449,12 +467,12 @@ def simple():
     for s in (1, -1):
         parts.append(timber(0.7, 0.05, 0.225, (0.55, 0.475, 0.3 * s)))
     parts += [timber(0.7, 0.075, 0.05, (0.55, 0.9225, 0.07)),
-              timber(0.32, 0.1, 0.05, (0.04, 1.2, 0.075))]
+              timber(0.45, 0.1, 0.05, (-0.025, 1.2, -0.075))]
     tubes = [dict(h=0.98, x0=0.1, x1=1.0)]
     fe = (cl_front(0.5) + tread_vdims_front(fx(1.3), [0.25, 0.5], fx(1.0))
           + vdim(fy(0), fy(1.45), fx(1.12), "1450", ext_from=(fx(1.0), fx(1.0)))
           + hdim(fx(0.15), fx(0.95), fy(1.56), "800 between posts", ext_from=(fy(1.45), fy(1.45)))
-          + text(fx(0.04), fy(1.28), "oak batten (optional)", "lab", "middle"))
+          + text(fx(-0.025), fy(1.28), "oak batten (optional)", "lab", "middle"))
     se = (hdim(sx(0.75), sx(-0.75), fy(0.31), "1500 lower step", ext_from=(fy(0.25), fy(0.25)))
           + vdim(fy(0), fy(0.25), sx(-0.9), "250", ext_from=(sx(-0.75), sx(-0.75)))
           + vdim(fy(0.25), fy(0.5), sx(-0.9), "250", ext_from=(sx(-0.41), sx(-0.41)))
@@ -551,21 +569,23 @@ def diagonal():
 
 
 def strapped():
+    # Tree posts stand against the Side B face of the oak, which is where the trunk is
+    TP1, TP2 = (0.045, -0.25), (-0.09, -0.05)
     parts = [timber(1.5, 0.05, 0.225, (0.5, 0.275, 0), math.pi / 2, "plank"),
              Cyl(0.05, 0, 0.25, 0.5, 0.7), Cyl(0.05, 0, 0.25, 0.5, -0.7)]
     for s in (1, -1):
         for x in (0.3375, 0.6625):
             parts.append(Box((x, 0.281, 0.25 * s), (0.1, 0.562, 0.1), 0, "timber", 0.45))
         parts.append(timber(0.6, 0.038, 0.2, (0.5, 0.581, 0.25 * s)))
-        parts.append(Box((-0.05, 0.5565, 0.25 * s), (0.1, 0.813, 0.1), 0, "timber", 0, "2 × tree post 100 × 100 × 820, scribed to the flare"))
-        parts.append(timber(0.85, 0.075, 0.05, (0.325, 0.49, 0.325 * s)))
-    parts += [timber(0.4, 0.09, 0.1, (-0.05, 0.918, 0), math.pi / 2),
-              timber(0.95, 0.09, 0.075, (0.475, 0.918, 0.0425)),
+    TPN = "Tree post 100 × 100 × 565, scribed to the bark at its foot"
+    for x, z in (TP1, TP2):
+        parts.append(Box((x, 0.6815, z), (0.1, 0.563, 0.1), 0, "timber", 0, TPN))
+    parts.append(timber(0.425, 0.075, 0.05, (0.5, 0.49, 0.325)))           # Side A bearer
+    parts.append(timber(0.6675, 0.075, 0.05, (0.37875, 0.49, -0.325)))     # Side B tie rail to the tree post
+    dx, dz = TP2[0] - TP1[0], TP2[1] - TP1[1]
+    parts += [timber(math.hypot(dx, dz) + 0.1, 0.09, 0.1, ((TP1[0] + TP2[0]) / 2, 0.918, (TP1[1] + TP2[1]) / 2), -math.atan2(dz, dx)),
+              timber(1.09, 0.09, 0.075, (0.405, 0.918, 0.0425)),
               Box((0.9, 0.725, -0.045), (0.1, 1.45, 0.1), 0, "timber", 0.6)]
-    # tidy names for the two-off tree posts
-    for p in parts:
-        if getattr(p, "name", None):
-            p.name = "Tree post 100 × 100 × 820, scribed to the flare"
     tubes = [dict(h=0.98, x0=0.04, x1=0.88)]
     fe = (cl_front(0.5) + tread_vdims_front(fx(1.3), [0.3, 0.6], fx(1.0))
           + vdim(fy(0), fy(1.45), fx(1.12), "1450", ext_from=(fx(1.0), fx(1.0)))
@@ -578,16 +598,18 @@ def strapped():
           + hdim(sx(0.35), sx(0.15), fy(0.66), "200", ext_from=(fy(0.6), fy(0.6))))
     pe = (cl_plan(0.5) + vdim(py(-0.75), py(0.75), fx(1.12), "1500", ext_from=(fx(0.62), fx(0.62)))
           + hdim(fx(0.2), fx(0.8), py(0.52), "600", below=True)
-          + text(fx(-1.25 + 0.47), py(0.75), "straps right round the trunk", "lab"))
+          + text(fx(0.2), py(-0.5), "two tree posts on the Side B face of the oak", "lab")
+          + text(fx(0.2), py(-0.5) + 16, "straps go right round the trunk and both posts", "lab"))
     return dict(slug="strapped", title="Strapped to the oak",
                 sub="The two-step stile, braced back to posts against the trunk with ratchet straps. Nothing is screwed into the tree.",
-                parts=parts, tubes=tubes, straps=[0.3, 0.7, 0.918], front_extra=fe, side_extra=se, plan_extra=pe,
+                parts=parts, tubes=tubes, straps=[0.3, 0.7, 0.918], strap_posts=[TP1, TP2],
+                front_extra=fe, side_extra=se, plan_extra=pe,
                 extra_cut=["3 × ratchet strap, 50 wide, long enough to go round the trunk with rubber pads under",
-                           "Slit 40 bore blue pipe about 850 over the top wire", "Coach bolts M10 for tie rails, header and under-rail"],
+                           "Slit 40 bore blue pipe about 850 over the top wire", "Coach bolts M10 for the rails, header and under-rail"],
                 notes=["Lower step centre line 500 from the tree face.",
-                       "Two tree posts stand on the root flare against the trunk, joined by a header at 918 and held by three ratchet straps. Nothing pierces the bark.",
-                       "Tie rails bolt the upper step posts back to the tree posts, so the steps cannot rock.",
-                       "The under-rail carries the top wire across the stile; check the straps each season and slacken as the tree grows."])
+                       "The oak stands on Side B with the wires against its back edge, so both tree posts go on the Side B face, scribed to the bark at their feet and joined by a header at 918. Three ratchet straps go round the trunk and both posts. Nothing pierces the bark.",
+                       "A tie rail bolts the Side B step posts back to the near tree post, so the steps cannot rock. On Side A a short bearer braces the two step posts.",
+                       "The under-rail runs from the far tree post to the handpost and carries the top wire across the stile; check the straps each season and slacken as the tree grows."])
 
 
 def main():

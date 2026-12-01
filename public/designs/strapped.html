@@ -50,9 +50,9 @@ details li{margin:3px 0}
   <details>
     <summary>How the oak holds it steady</summary>
     <ul>
-      <li>Two short tree posts stand hard against the oak, scribed over the root flare, with a header between them at the top.</li>
+      <li>The oak stands on Side B with the wires hard against its back edge, so two short tree posts stand on its Side B face, scribed to the bark at their feet, with a header between them at the top.</li>
       <li>Three ratchet straps go right round the trunk and over the tree posts, so nothing is screwed into the tree.</li>
-      <li>A tie rail on each side bolts the step posts to a tree post. The under-rail runs from the header to the handpost and carries the top wire.</li>
+      <li>On Side B a tie rail bolts the step posts back to the near tree post; on Side A a short bearer braces the two step posts. The under-rail runs from the far tree post to the handpost and carries the top wire.</li>
       <li>Loosen and re-tension the straps once a year so they never cut into new growth.</li>
       <li>Needs the landowner's agreement; check the oak has no TPO.</li>
       <li>The two middle wire heights are estimated from the photos.</li>
@@ -280,11 +280,11 @@ function patch(rgb, a, x, z, sx, sz){
   m.rotation.x = -Math.PI / 2; m.position.set(x, 0.002, z); m.receiveShadow = true; scene.add(m);
 }
 patch('88,68,46', 0.9, 0.5, 0, 1.3, 2.6);     // worn earth under the stile
-patch('62,52,38', 0.75, -0.55, 0, 2.6, 2.6);  // bare soil round the oak
+patch('62,52,38', 0.75, -0.55, -0.4, 2.6, 2.6);  // bare soil round the oak
 patch('88,68,46', 0.7, 0.9, -0.05, 0.6, 0.6); // round the handpost
 
 // ---------- the oak ----------
-const CX = -0.55;
+const CX = -0.55, CZ = -0.40;  // the oak sits on Side B, wires hard against its back edge
 function trunkBase(th, y){
   const rb = 0.47 - 0.02 * y;
   const lobes = 1 + 0.05 * Math.sin(3 * th + 1) + 0.03 * Math.sin(5 * th + 2);
@@ -300,7 +300,7 @@ function trunkR(th, y){ return trunkBase(th, y) * (1 + 0.035 * Math.sin(31 * th 
     const shrink = y > 3.0 ? 1 - (y - 3.0) * 0.28 : 1;
     for (let i = 0; i <= R; i++){
       const th = i / R * TAU, r = trunkR(th, y) * shrink;
-      pos.push(CX + r * Math.cos(th), y, r * Math.sin(th));
+      pos.push(CX + r * Math.cos(th), y, CZ + r * Math.sin(th));
       uv.push(i / R * 4, y / 1.25);
     }
   }
@@ -330,7 +330,7 @@ function trunkR(th, y){ return trunkBase(th, y) * (1 + 0.035 * Math.sin(31 * th 
       limb(end, d.normalize(), len * (0.62 + rnd() * 0.18), r * 0.62, depth - 1);
     }
   }
-  const base = new THREE.Vector3(CX, 2.9, 0);
+  const base = new THREE.Vector3(CX, 2.9, CZ);
   const dirs = [[0.9, 0.7, 0.3], [-0.8, 0.8, 0.4], [0.2, 0.75, -0.9], [-0.3, 0.9, -0.5], [0.1, 1, 0.1]];
   dirs.forEach(([x, y, z], k) => limb(base.clone().add(new THREE.Vector3(x * 0.12, k * 0.15, z * 0.12)), new THREE.Vector3(x, y, z).normalize(), 2.1 + rnd() * 0.6, k === 4 ? 0.3 : 0.23, 4));
   const limbs = new THREE.Mesh(mergeGeometries(parts), barkMat); limbs.castShadow = true; scene.add(limbs);
@@ -380,17 +380,21 @@ for (const s of [1, -1]){
   }
   timber(0.6, 0.038, 0.2, { pos: [0.5, 0.581, 0.25 * s] });
   antiSlip(0.57, 0.18, 0.5, 0.6, 0.25 * s);
-  // tree post against the oak
-  timber(0.813, 0.1, 0.1, { pos: [-0.05, 0.5565, 0.25 * s], vertical: true });
-  // tie rail: tree post to both step posts
-  timber(0.85, 0.075, 0.05, { pos: [0.325, 0.49, 0.325 * s] });
-  for (const x of [-0.05, 0.3375, 0.6625]) bolt(x, 0.49, 0.3515 * s, 'z');
 }
-// header between the tree posts, and the under-rail that carries the top wire
-timber(0.4, 0.09, 0.1, { pos: [-0.05, 0.918, 0], rotY: Math.PI / 2 });
-timber(0.95, 0.09, 0.075, { pos: [0.475, 0.918, 0.0425] });
+// two tree posts on the Side B face of the oak, scribed to the bark at their feet
+const TP = [[0.045, -0.25], [-0.09, -0.05]];
+for (const [x, z] of TP) timber(0.563, 0.1, 0.1, { pos: [x, 0.6815, z], vertical: true });
+// Side B tie rail: near tree post to both step posts; Side A bearer between its step posts
+timber(0.6675, 0.075, 0.05, { pos: [0.37875, 0.49, -0.325] });
+for (const x of [0.045, 0.3375, 0.6625]) bolt(x, 0.49, -0.3515, 'z');
+timber(0.425, 0.075, 0.05, { pos: [0.5, 0.49, 0.325] });
+for (const x of [0.3375, 0.6625]) bolt(x, 0.49, 0.3515, 'z');
+// diagonal header between the tree posts, and the under-rail that carries the top wire
+{ const [a, b] = TP, dx = b[0] - a[0], dz = b[1] - a[1];
+  timber(Math.hypot(dx, dz) + 0.1, 0.09, 0.1, { pos: [(a[0] + b[0]) / 2, 0.918, (a[1] + b[1]) / 2], rotY: -Math.atan2(dz, dx) }); }
+timber(1.09, 0.09, 0.075, { pos: [0.405, 0.918, 0.0425] });
+bolt(-0.09, 0.918, 0.081, 'z');
 bolt(0.9, 0.918, 0.081, 'z');
-{ const br = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.07, 0.07), darkMetal); br.position.set(0.002, 0.918, 0.0425); scene.add(br); }
 // handpost
 timber(1.47, 0.1, 0.1, { pos: [0.9, 0.715, -0.045], vertical: true });
 
@@ -405,9 +409,8 @@ function hull(points){
 }
 function strap(yc){
   const pts = [], e = 0.004;
-  for (let i = 0; i < 400; i++){ const th = i / 400 * TAU, r = trunkBase(th, yc) * 1.058 + 0.004; pts.push([CX + r * Math.cos(th), r * Math.sin(th)]); }
-  for (const s of [1, -1]) for (const x of [-0.1 - e, 0 + e]) for (const z of [0.2, 0.3 + e]) pts.push([x, z * s]);
-  if (yc > 0.86) for (const z of [-0.2, 0.2]) pts.push([0 + e, z]);
+  for (let i = 0; i < 400; i++){ const th = i / 400 * TAU, r = trunkBase(th, yc) * 1.058 + 0.004; pts.push([CX + r * Math.cos(th), CZ + r * Math.sin(th)]); }
+  for (const [x, z] of TP) for (const dx of [-0.05 - e, 0.05 + e]) for (const dz of [-0.05 - e, 0.05 + e]) pts.push([x + dx, z + dz]);
   const H = hull(pts), n = H.length, hw = 0.024;
   const pos = [], uv = [], idx = [];
   let acc = 0;
@@ -448,7 +451,7 @@ function wireY(x, h){
     const a = supports[i], b = supports[i + 1];
     if (x >= a && x <= b){
       const t = (x - a) / (b - a);
-      const sag = (h === 0.98 && a === -0.04) ? 0 : 0.012 * (b - a);
+      const sag = (a === -1.15 || (h === 0.98 && a === -0.04)) ? 0 : 0.012 * (b - a);
       return h - sag * 4 * t * (1 - t);
     }
   }
@@ -466,7 +469,7 @@ for (const h of WIRES){
   const geos = [];
   for (let i = 0; i < supports.length - 1; i++){
     const a = supports[i], b = supports[i + 1];
-    if (a === -1.15) continue;
+
     const n = Math.max(4, Math.ceil((b - a) / 0.1));
     const pts = []; for (let k = 0; k <= n; k++){ const x = a + (b - a) * k / n; pts.push(new THREE.Vector3(x, wireY(x, h), WZ)); }
     geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.0019, 5, false));
@@ -507,7 +510,7 @@ function bladeGeometry(){
 }
 const blade = bladeGeometry();
 const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.92 });
-function inTrunk(x, z, pad = 0.02){ const dx = x - CX, th = Math.atan2(z, dx); return Math.hypot(dx, z) < trunkBase(th, 0) + pad; }
+function inTrunk(x, z, pad = 0.02){ const dx = x - CX, dz = z - CZ, th = Math.atan2(dz, dx); return Math.hypot(dx, dz) < trunkBase(th, 0) + pad; }
 function grassField(count, place){
   const ms = [], cs = [];
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
@@ -529,7 +532,7 @@ grassField(110000, () => {
   if (inTrunk(x, z)) return null;
   let h = 0.03 + rnd() * 0.05;
   if (underStile(x, z)){ if (rnd() < 0.8) return null; h *= 0.5; }
-  if (Math.hypot(x - CX, z) < 1.3 && rnd() < 0.6) return null;
+  if (Math.hypot(x - CX, z - CZ) < 1.3 && rnd() < 0.6) return null;
   return { x, z, h, w: 0.004 + rnd() * 0.004, tilt: 0.7, c: new THREE.Color().setHSL(0.2 + rnd() * 0.08, 0.38 + rnd() * 0.2, 0.2 + rnd() * 0.12) };
 });
 grassField(16000, () => {
@@ -549,7 +552,7 @@ grassField(16000, () => {
   const list = [];
   for (let i = 0; i < 4200; i++){
     const a = rnd() * TAU, r = 0.45 + (-Math.log(rnd() + 1e-6)) * 1.5;
-    const x = CX + r * Math.cos(a), z = r * Math.sin(a);
+    const x = CX + r * Math.cos(a), z = CZ + r * Math.sin(a);
     if (inTrunk(x, z, 0.03)) continue;
     list.push([x, 0.006 + rnd() * 0.012, z]);
   }
@@ -602,9 +605,9 @@ function label(text, x, y, z, cls = ''){
 label('Lower step: one plank 1500 × 225 × 50, top at 300', 0.5, 0.3, 0.62);
 label('Ø100 round post at each end', 0.5, 0.15, -0.75);
 label('Upper step each side, top at 600', 0.78, 0.6, -0.3);
-label('Tie rail bolts the step posts to the tree post', 0.18, 0.49, 0.35);
-label('Tree post, scribed over the root flare', -0.05, 0.8, 0.3);
-label('Ratchet straps right round the trunk', CX + 0.05, 0.7, 0.53);
+label('Tie rail bolts the Side B step posts to the tree post', 0.2, 0.49, -0.35);
+label('Two tree posts on the Side B face of the oak', 0.045, 0.8, -0.3);
+label('Ratchet straps right round the trunk and both tree posts', CX, 0.7, CZ - 0.5);
 label('Under-rail carries the top wire', 0.62, 0.873, 0.08);
 label('Slit 40 mm blue pipe over the top wire (980)', 0.3, 1.0, WZ);
 label('Handpost, 1450 high', 0.9, 1.45, -0.045);
@@ -618,7 +621,7 @@ const views = {
   'Side A': { p: [2.2, 1.45, 2.4], t: [0.35, 0.55, 0] },
   'Side B': { p: [1.8, 1.45, -2.6], t: [0.35, 0.55, 0] },
   'Along the fence': { p: [4.5, 1.2, 0.4], t: [0.3, 0.6, 0] },
-  'Tree fixings': { p: [0.9, 1.0, 1.1], t: [-0.1, 0.6, 0.2] },
+  'Tree fixings': { p: [1.0, 1.2, -1.3], t: [-0.05, 0.6, -0.2] },
   'Wide': { p: [5.5, 3.2, 5.0], t: [0, 1.0, 0] }
 };
 let anim = null;

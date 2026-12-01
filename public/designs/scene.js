@@ -220,11 +220,11 @@ function patch(rgb, a, x, z, sx, sz){
   const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sz), new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, 0.002, z); m.receiveShadow = true; scene.add(m);
 }
-patch('62,52,38', 0.75, -0.55, 0, 2.6, 2.6);  // bare soil round the oak
+patch('62,52,38', 0.75, -0.55, -0.4, 2.6, 2.6);  // bare soil round the oak
 for (const p of cfg.patches || []) patch(...p);
 
 // ---------- the oak ----------
-const CX = -0.55;
+const CX = -0.55, CZ = -0.40;  // the oak sits on Side B, wires hard against its back edge
 function trunkBase(th, y){
   const rb = 0.47 - 0.02 * y;
   const lobes = 1 + 0.05 * Math.sin(3 * th + 1) + 0.03 * Math.sin(5 * th + 2);
@@ -240,7 +240,7 @@ function trunkR(th, y){ return trunkBase(th, y) * (1 + 0.035 * Math.sin(31 * th 
     const shrink = y > 3.0 ? 1 - (y - 3.0) * 0.28 : 1;
     for (let i = 0; i <= R; i++){
       const th = i / R * TAU, r = trunkR(th, y) * shrink;
-      pos.push(CX + r * Math.cos(th), y, r * Math.sin(th));
+      pos.push(CX + r * Math.cos(th), y, CZ + r * Math.sin(th));
       uv.push(i / R * 4, y / 1.25);
     }
   }
@@ -270,7 +270,7 @@ function trunkR(th, y){ return trunkBase(th, y) * (1 + 0.035 * Math.sin(31 * th 
       limb(end, d.normalize(), len * (0.62 + rnd() * 0.18), r * 0.62, depth - 1);
     }
   }
-  const base = new THREE.Vector3(CX, 2.9, 0);
+  const base = new THREE.Vector3(CX, 2.9, CZ);
   const dirs = [[0.9, 0.7, 0.3], [-0.8, 0.8, 0.4], [0.2, 0.75, -0.9], [-0.3, 0.9, -0.5], [0.1, 1, 0.1]];
   dirs.forEach(([x, y, z], k) => limb(base.clone().add(new THREE.Vector3(x * 0.12, k * 0.15, z * 0.12)), new THREE.Vector3(x, y, z).normalize(), 2.1 + rnd() * 0.6, k === 4 ? 0.3 : 0.23, 4));
   const limbs = new THREE.Mesh(mergeGeometries(parts), barkMat); limbs.castShadow = true; scene.add(limbs);
@@ -328,7 +328,7 @@ const spanOf = x => { for (let i = 0; i < supports.length - 1; i++) if (x >= sup
 function wireY(x, h){
   const s = spanOf(x); if (!s) return h;
   const [a, b] = s, t = (x - a) / (b - a);
-  const sag = flat(h, a) ? 0 : 0.012 * (b - a);
+  const sag = (a === -1.15 || flat(h, a)) ? 0 : 0.012 * (b - a);
   return h - sag * 4 * t * (1 - t);
 }
 for (const x of supports) if (x <= -4 || x >= 2.9){ const p = roundPost(0.058, -0.05, 1.12 + rnd() * 0.06, x, 0, true); p.rotation.set((rnd() - .5) * 0.05, rnd() * TAU, (rnd() - .5) * 0.05); }
@@ -343,7 +343,7 @@ for (const h of WIRES){
   const geos = [];
   for (let i = 0; i < supports.length - 1; i++){
     const a = supports[i], b = supports[i + 1];
-    if (a === -1.15 || cut(h, a, b)) continue;
+    if (cut(h, a, b)) continue;
     const n = Math.max(4, Math.ceil((b - a) / 0.1));
     const pts = []; for (let k = 0; k <= n; k++){ const x = a + (b - a) * k / n; pts.push(new THREE.Vector3(x, wireY(x, h), WZ)); }
     geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, 0.0019, 5, false));
@@ -393,7 +393,7 @@ function bladeGeometry(){
 }
 const blade = bladeGeometry();
 const grassMat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.92 });
-function inTrunk(x, z, pad = 0.02){ const dx = x - CX, th = Math.atan2(z, dx); return Math.hypot(dx, z) < trunkBase(th, 0) + pad; }
+function inTrunk(x, z, pad = 0.02){ const dx = x - CX, dz = z - CZ, th = Math.atan2(dz, dx); return Math.hypot(dx, dz) < trunkBase(th, 0) + pad; }
 function grassField(count, place){
   const ms = [], cs = [];
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
@@ -416,7 +416,7 @@ grassField(110000, () => {
   if (inTrunk(x, z)) return null;
   let h = 0.03 + rnd() * 0.05;
   if (underStile(x, z)){ if (rnd() < 0.8) return null; h *= 0.5; }
-  if (Math.hypot(x - CX, z) < 1.3 && rnd() < 0.6) return null;
+  if (Math.hypot(x - CX, z - CZ) < 1.3 && rnd() < 0.6) return null;
   return { x, z, h, w: 0.004 + rnd() * 0.004, tilt: 0.7, c: new THREE.Color().setHSL(0.2 + rnd() * 0.08, 0.38 + rnd() * 0.2, 0.2 + rnd() * 0.12) };
 });
 grassField(16000, () => {
@@ -436,7 +436,7 @@ grassField(16000, () => {
   const list = [];
   for (let i = 0; i < 4200; i++){
     const a = rnd() * TAU, r = 0.45 + (-Math.log(rnd() + 1e-6)) * 1.5;
-    const x = CX + r * Math.cos(a), z = r * Math.sin(a);
+    const x = CX + r * Math.cos(a), z = CZ + r * Math.sin(a);
     if (inTrunk(x, z, 0.03)) continue;
     list.push([x, 0.006 + rnd() * 0.012, z]);
   }
@@ -524,5 +524,5 @@ function start(views){
   window.__ready = true;
 }
 
-return { THREE, scene, rnd, TAU, timber, post, roundPost, bolt, antiSlip, label, wireY, WZ, WIRES, CX, inTrunk, metalMat, darkMetal, start };
+return { THREE, scene, rnd, TAU, timber, post, roundPost, bolt, antiSlip, label, wireY, WZ, WIRES, CX, CZ, inTrunk, metalMat, darkMetal, start };
 }
